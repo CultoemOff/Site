@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { leadsEndpoints } from "../lib/leadsExport";
 
 /**
  * Cadastros feitos para liberar downloads (ex.: PTZ Control Web).
@@ -12,7 +13,11 @@ export const Leads: CollectionConfig = {
     group: "Site",
     defaultColumns: ["name", "email", "church", "state", "country", "source", "createdAt"],
     description: "Pessoas que se cadastraram para baixar softwares ou entrar na lista de espera das formações. Todas aceitaram receber ofertas e novidades.",
+    // botão "Baixar CSV" acima da lista
+    components: { beforeListTable: ["/components/admin/LeadsExportButton"] },
   },
+  // /api/leads/export-csv e /api/leads/sources (só para quem está logado)
+  endpoints: leadsEndpoints,
   defaultSort: "-createdAt",
   access: {
     read: ({ req }) => Boolean(req.user),

@@ -31,6 +31,7 @@ import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e
 import { default as default_1ece3dac0b6bac8299eb073915253a9f } from '../../../components/admin/campanhas/CampanhasView'
 import { default as default_f477b32af355bab363c2a3d686a2e085 } from '../../../components/admin/campanhas/NavCampanhas'
 import { default as default_68a16153b61e0e8909eb1452171e2a49 } from '../../../components/admin/DashboardSummary'
+import { default as default_da32a5e7d120025fb7ecab70d28d58b4 } from '../../../components/admin/LeadsExportButton'
 import { default as default_4548a437ac64800e0431749d497717d9 } from '../../../components/admin/NavSiteLinks'
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -66,5 +67,6 @@ export const importMap = {
   "/components/admin/campanhas/CampanhasView#default": default_1ece3dac0b6bac8299eb073915253a9f,
   "/components/admin/campanhas/NavCampanhas#default": default_f477b32af355bab363c2a3d686a2e085,
   "/components/admin/DashboardSummary#default": default_68a16153b61e0e8909eb1452171e2a49,
+  "/components/admin/LeadsExportButton#default": default_da32a5e7d120025fb7ecab70d28d58b4,
   "/components/admin/NavSiteLinks#default": default_4548a437ac64800e0431749d497717d9
 }
