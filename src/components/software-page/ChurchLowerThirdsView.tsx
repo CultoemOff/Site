@@ -1,5 +1,5 @@
 import { SOFTWARE } from "@/config/software";
-import type { DownloadLeadErrors, DownloadLeadInput } from "@/lib/leads";
+import type { DownloadLeadInput, DownloadLeadResult, RegisterDownload } from "@/lib/leads";
 import DownloadModal from "./DownloadModal";
 import LoopVideo from "./LoopVideo";
 import "@/components/sections/software/software.css";
@@ -123,11 +123,13 @@ type Props = {
   downloadUrl: string;
   /** instalador do macOS */
   downloadUrlMac: string;
-  action: (input: DownloadLeadInput) => Promise<{ ok: true } | { ok: false; errors: DownloadLeadErrors }>;
+  action: (input: DownloadLeadInput) => Promise<DownloadLeadResult>;
+  /** registra o clique em "Baixar" no cadastro */
+  registerDownload?: RegisterDownload;
 };
 
 /** Página do Church Lower Thirds (lançamento): o que vai para a tela, como funciona, painel, controle, modelos e download com cadastro. */
-export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, action }: Props) {
+export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, action, registerDownload }: Props) {
   const download = (location: string) => (
     <div className="dl-group">
       {(["windows", "mac"] as const).map((platform) => (
@@ -140,6 +142,7 @@ export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, act
         macRequirements=""
         panelUrl={CLT_DOCK_URL}
         action={action}
+          registerDownload={registerDownload}
         location={location}
         sideImage={{ src: `${MEDIA}/elementos.webp`, alt: "", width: 640, height: 360 }}
         steps={{

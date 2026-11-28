@@ -6,7 +6,7 @@ import ChurchLowerThirdsView from "@/components/software-page/ChurchLowerThirdsV
 import { SOFTWARE } from "@/config/software";
 import ComboExitPopup from "@/components/sales/ComboExitPopup";
 import { getCourses, getSiteSettings } from "@/lib/cms";
-import { submitDownloadLead } from "@/lib/leadActions";
+import { registerDownload, submitDownloadLead } from "@/lib/leadActions";
 import { JsonLd, SITE_URL } from "@/lib/seo";
 
 export const revalidate = 3600;
@@ -40,7 +40,7 @@ export default async function ChurchLowerThirdsPage() {
       />
       <Navbar />
       <main id="conteudo" tabIndex={-1}>
-        <ChurchLowerThirdsView downloadUrl={CLT.downloadUrl} downloadUrlMac={CLT.downloadUrlMac ?? ""} action={submitDownloadLead} />
+        <ChurchLowerThirdsView downloadUrl={CLT.downloadUrl} downloadUrlMac={CLT.downloadUrlMac ?? ""} action={submitDownloadLead} registerDownload={registerDownload} />
       </main>
       <Footer settings={settings} />
       <ViewportFx />

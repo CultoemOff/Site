@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SOFTWARE } from "@/config/software";
-import type { DownloadLeadErrors, DownloadLeadInput } from "@/lib/leads";
+import type { DownloadLeadInput, DownloadLeadResult, RegisterDownload } from "@/lib/leads";
 import DownloadModal from "./DownloadModal";
 import "@/components/sections/software/software.css";
 import "./software-page.css";
@@ -50,11 +50,13 @@ type Props = {
   downloadUrl: string;
   /** instalador do macOS */
   downloadUrlMac: string;
-  action: (input: DownloadLeadInput) => Promise<{ ok: true } | { ok: false; errors: DownloadLeadErrors }>;
+  action: (input: DownloadLeadInput) => Promise<DownloadLeadResult>;
+  /** registra o clique em "Baixar" no cadastro */
+  registerDownload?: RegisterDownload;
 };
 
 /** Página do PTZ Control Web (versão 0.9.0): apresentação, recursos, onde usar, requisitos e download com cadastro em popup. */
-export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action }: Props) {
+export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action, registerDownload }: Props) {
   // um botão por sistema: cada um abre o cadastro e, depois, o passo a passo daquele sistema
   const download = (location: string) => (
     <div className="dl-group">
@@ -68,6 +70,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action 
           panelUrl={PTZ_PANEL_URL}
           tutorialUrl={PTZ_TUTORIAL_URL}
           action={action}
+          registerDownload={registerDownload}
           location={location}
           sideImage={{ src: `${IMG}/gamepad-obsbot.webp`, alt: "Controle de videogame movendo uma OBSBOT Tiny 2", width: 810, height: 1080 }}
         />

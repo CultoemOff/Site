@@ -13,7 +13,12 @@ import { validateDownloadLead, type DownloadLeadInput } from "../src/lib/leads";
 async function mockAction(input: DownloadLeadInput) {
   await new Promise((r) => setTimeout(r, 500));
   const errors = validateDownloadLead(input);
-  return Object.keys(errors).length ? { ok: false as const, errors } : { ok: true as const };
+  return Object.keys(errors).length ? { ok: false as const, errors } : { ok: true as const, lead: { id: "prev", token: "token-de-teste-da-previa-0000" } };
+}
+// Prévia: registra o download só no console (no site, grava no cadastro)
+async function mockRegister(input: { id: string; token: string; software: string; platform: "windows" | "mac" }) {
+  (window as unknown as { __downloads: unknown[] }).__downloads = [...((window as unknown as { __downloads?: unknown[] }).__downloads ?? []), input];
+  return { ok: true };
 }
 
 document.documentElement.classList.add("js-reveal");
@@ -21,7 +26,7 @@ createRoot(document.getElementById("root")!).render(
   <>
     <Navbar />
     <main id="conteudo" tabIndex={-1}>
-      <PtzControlWebView downloadUrl={SOFTWARE[0].downloadUrl} downloadUrlMac={SOFTWARE[0].downloadUrlMac ?? ""} action={mockAction} />
+      <PtzControlWebView downloadUrl={SOFTWARE[0].downloadUrl} downloadUrlMac={SOFTWARE[0].downloadUrlMac ?? ""} action={mockAction} registerDownload={mockRegister} />
     </main>
     <Footer settings={DEFAULT_SETTINGS} />
     <ViewportFx />

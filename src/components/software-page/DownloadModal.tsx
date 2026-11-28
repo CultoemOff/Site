@@ -6,9 +6,17 @@ import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } fr
 import { setMetaUserData, track } from "@/components/analytics/track";
 import "@/components/ui/button.css";
 import { COUNTRIES } from "@/config/countries";
-import { BR_STATES, DOWNLOAD_NOTICE_TEXT, validateDownloadLead, type DownloadLeadErrors, type DownloadLeadInput } from "@/lib/leads";
+import {
+  BR_STATES,
+  DOWNLOAD_NOTICE_TEXT,
+  validateDownloadLead,
+  type DownloadLeadErrors,
+  type DownloadLeadInput,
+  type DownloadLeadResult,
+  type RegisterDownload,
+} from "@/lib/leads";
 
-type Result = { ok: true } | { ok: false; errors: DownloadLeadErrors };
+type Result = DownloadLeadResult;
 
 type Props = {
   /** identificador salvo no cadastro, ex.: "ptz-control-web" */
@@ -22,6 +30,8 @@ type Props = {
   tutorialUrl?: string;
   /** server action que salva o cadastro */
   action: (input: DownloadLeadInput) => Promise<Result>;
+  /** server action que registra no cadastro o clique em "Baixar" (software, sistema e data) */
+  registerDownload?: RegisterDownload;
   /** texto do botão que abre o popup */
   label?: string;
   /** onde o botão está (Analytics) */
@@ -58,13 +68,15 @@ function OsIcon({ platform }: { platform: "windows" | "mac" }) {
 }
 
 const storageKey = (source: string) => `coe-download:${source}`;
+/** chave do cadastro (id + token) para registrar os downloads deste navegador */
+const leadKey = (source: string) => `coe-lead:${source}`;
 
 /**
  * Botão "Baixe aqui" que abre um popup com o cadastro (nome, e-mail e igreja opcional).
  * Depois do cadastro, o mesmo popup libera o download e mostra os passos de instalação.
  * Quem já se cadastrou neste navegador vai direto para o download.
  */
-export default function DownloadModal({ source, productName, downloadUrl, panelUrl, tutorialUrl = "", action, label, location, variant = "primary", sideImage, platform = "windows", steps, macRequirements = "macOS 13.5 ou mais novo · Mac com Apple Silicon (M1, M2, M3, M4…) ou Intel" }: Props) {
+export default function DownloadModal({ source, productName, downloadUrl, panelUrl, tutorialUrl = "", action, label, location, variant = "primary", sideImage, platform = "windows", steps, registerDownload, macRequirements = "macOS 13.5 ou mais novo · Mac com Apple Silicon (M1, M2, M3, M4…) ou Intel" }: Props) {
   const os = OS_NAME[platform];
   const buttonLabel = label ?? `Baixar para ${os}`;
   const uid = useId();
@@ -114,6 +126,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
       if (res.ok) {
         try {
           localStorage.setItem(storageKey(source), "1");
+          if (res.lead) localStorage.setItem(leadKey(source), JSON.stringify(res.lead));
         } catch {
           /* ok */
         }
@@ -138,6 +151,17 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
       setTimeout(() => setCopied(false), 2500);
     } catch {
       /* o endereço continua visível para copiar à mão */
+    }
+  };
+
+  // registra o download no cadastro (sem esperar a resposta: o arquivo baixa normalmente)
+  const onDownload = () => {
+    if (!registerDownload) return;
+    try {
+      const lead = JSON.parse(localStorage.getItem(leadKey(source)) ?? "null") as { id?: string; token?: string } | null;
+      if (lead?.id && lead.token) registerDownload({ id: lead.id, token: lead.token, software: source, platform }).catch(() => undefined);
+    } catch {
+      /* sem cadastro neste navegador: só o evento do Analytics */
     }
   };
 
@@ -262,7 +286,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
               <h2 id={`${uid}-title`} className="gate__title">
                 Download liberado para {os}!
               </h2>
-              <a className="btn btn--primary dl-get" href={downloadUrl} data-track="download_software" data-track-label={`${productName} (${os})`} data-track-location={location}>
+              <a className="btn btn--primary dl-get" href={downloadUrl} onClick={onDownload} data-track="download_software" data-track-label={`${productName} (${os})`} data-track-location={location}>
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                   <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

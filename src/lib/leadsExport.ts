@@ -20,7 +20,22 @@ type Lead = {
   source?: string;
   consent?: { accepted?: boolean; at?: string };
   createdAt?: string;
+  downloadsCount?: number;
+  lastDownloadAt?: string;
+  downloads?: { software?: string; platform?: string; at?: string }[];
 };
+
+const OS: Record<string, string> = { windows: "Windows", mac: "macOS" };
+/** "ptz-control-web (Windows, macOS); church-lower-thirds (Windows)" */
+function downloaded(l: Lead) {
+  const by = new Map<string, Set<string>>();
+  for (const d of l.downloads ?? []) {
+    if (!d.software) continue;
+    if (!by.has(d.software)) by.set(d.software, new Set());
+    if (d.platform) by.get(d.software)!.add(OS[d.platform] ?? d.platform);
+  }
+  return [...by].map(([s, p]) => (p.size ? `${s} (${[...p].join(", ")})` : s)).join("; ");
+}
 
 const deny = () => Response.json({ error: "Faça login no painel." }, { status: 401 });
 
@@ -49,6 +64,10 @@ const COLUMNS: [string, (l: Lead) => unknown][] = [
   // entre parênteses para o Excel não transformar em número (e não perder o +)
   ["Telefone", (l) => (l.phone ? `(+${String(l.dial ?? "").replace(/\D/g, "")}) ${l.phone}` : l.phoneFull ? `(${l.phoneFull})` : "")],
   ["Origem", (l) => l.source],
+  ["Baixou?", (l) => ((l.downloadsCount ?? l.downloads?.length ?? 0) > 0 ? "Sim" : "Não")],
+  ["Downloads", (l) => l.downloadsCount ?? l.downloads?.length ?? 0],
+  ["O que baixou", (l) => downloaded(l)],
+  ["Último download", (l) => brDate(l.lastDownloadAt)],
   ["Aceitou receber ofertas", (l) => (l.consent?.accepted ? "Sim" : "")],
   ["Data do aceite", (l) => brDate(l.consent?.at)],
 ];

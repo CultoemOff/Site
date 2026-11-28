@@ -97,6 +97,11 @@ export const BR_STATES: { uf: string; name: string }[] = [
 
 export type DownloadLeadInput = { name: string; email: string; church: string; country: string; state: string; source: string };
 export type DownloadLeadErrors = Partial<Record<"name" | "email" | "church" | "country" | "state" | "form", string>>;
+/** resposta do cadastro: com banco, vem a "chave" do cadastro para registrar os downloads depois */
+export type DownloadLeadResult = { ok: true; lead?: { id: string; token: string } } | { ok: false; errors: DownloadLeadErrors };
+/** clique em "Baixar" depois do cadastro */
+export type DownloadEventInput = { id: string; token: string; software: string; platform: "windows" | "mac" };
+export type RegisterDownload = (input: DownloadEventInput) => Promise<{ ok: boolean }>;
 
 export function validateDownloadLead(input: DownloadLeadInput): DownloadLeadErrors {
   const errors: DownloadLeadErrors = {};

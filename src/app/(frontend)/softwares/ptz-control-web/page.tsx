@@ -7,7 +7,7 @@ import { SOFTWARE } from "@/config/software";
 import ComboExitPopup from "@/components/sales/ComboExitPopup";
 import { getCourses, getSiteSettings } from "@/lib/cms";
 import { JsonLd, SITE_URL } from "@/lib/seo";
-import { submitDownloadLead } from "@/lib/leadActions";
+import { registerDownload, submitDownloadLead } from "@/lib/leadActions";
 
 export const revalidate = 3600;
 
@@ -43,7 +43,7 @@ export default async function PtzControlWebPage() {
       />
       <Navbar />
       <main id="conteudo" tabIndex={-1}>
-        <PtzControlWebView downloadUrl={downloadUrl} downloadUrlMac={downloadUrlMac} action={submitDownloadLead} />
+        <PtzControlWebView downloadUrl={downloadUrl} downloadUrlMac={downloadUrlMac} action={submitDownloadLead} registerDownload={registerDownload} />
       </main>
       <Footer settings={settings} />
       <ViewportFx />
