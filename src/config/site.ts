@@ -162,3 +162,10 @@ export const SITE_PROMO_COURSE_ID = "culto-ao-vivo-com-excelencia";
 
 /** Formações que aparecem na home, nesta ordem (lado a lado). */
 export const HOME_COURSE_IDS = ["culto-ao-vivo-com-excelencia", "redes-para-igrejas"];
+
+/**
+ * Contagem regressiva diária (pedido do Jonas em 30/11/2026): enquanto valer, as contagens mostram
+ * o tempo até a próxima meia-noite (horário de Brasília), sem passar do prazo real da promoção.
+ * false = conta até o prazo final (endsAt).
+ */
+export const COUNTDOWN_DAILY = true;

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { COUNTDOWN_DAILY } from "@/config/site";
 
 type Props = {
   /** data/hora em que a promoção termina (ISO, com fuso: 2026-11-30T23:59:59-03:00) */
@@ -16,13 +17,24 @@ function parts(ms: number) {
 }
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/** Contagem regressiva até uma data real (não reinicia por visitante). Some quando o prazo acaba. */
+const DAY = 86_400_000;
+const BRT = 3 * 3_600_000; // horário de Brasília (UTC−3, sem horário de verão)
+/** próxima meia-noite em Brasília */
+const nextMidnight = (now: number) => Math.floor((now - BRT) / DAY) * DAY + DAY + BRT;
+
+/**
+ * Contagem regressiva até uma data real (não reinicia por visitante). Some quando o prazo acaba.
+ * Com COUNTDOWN_DAILY, conta até a meia-noite de hoje (ou até o prazo, se ele vier antes).
+ */
 export default function Countdown({ endsAt, variant = "boxes", className = "" }: Props) {
   const end = Date.parse(endsAt);
   const [left, setLeft] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setLeft(end - Date.now());
+    const tick = () => {
+      const now = Date.now();
+      setLeft((COUNTDOWN_DAILY ? Math.min(end, nextMidnight(now)) : end) - now);
+    };
     tick();
     const id = setInterval(tick, 1000);
     return () => clearInterval(id);
