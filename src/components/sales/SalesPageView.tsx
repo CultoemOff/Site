@@ -855,7 +855,7 @@ export default function SalesPageView({ course, page, audience, instagram }: Pro
 
           <div className={`sp-buy${promoOn ? " sp-buy--promo" : ""}`}>
             {promoOn && <p className="sp-buy__label">{page.promo!.label}</p>}
-            {/* sem prazo, o selo acima (ex.: "Preço promocional") já diz tudo: não repete o título */}
+            {/* sem prazo, o selo acima (ex.: "Preço Black November") já diz tudo: não repete o título */}
             {(!promoOn || endsAt) && <p className="sp-buy__title">{promoOn ? "Preço promocional por tempo limitado" : "Investimento"}</p>}
             {priceTag("sp-price--big")}
             {comboNote && <p className="sp-combo-note sp-combo-note--buy">{comboNote}</p>}

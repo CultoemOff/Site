@@ -1,14 +1,27 @@
 import type { Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import type { SalesPage } from "@/config/salesPages";
-import { resolvePrice } from "@/lib/pricing";
+import { resolvePageV2Price, resolvePrice } from "@/lib/pricing";
 import { JsonLd, SITE_URL } from "@/lib/seo";
 
 /**
  * Dados estruturados da página de venda de uma formação: Course (com preço em BRL), trilha e perguntas frequentes.
  * `faq`: as perguntas que estão visíveis na página (padrão: page.faq).
  */
-export default function SalesJsonLd({ course, page, slug, faq }: { course: Course; page: SalesPage; slug: string; faq?: { question: string; answer: string }[] }) {
+export default function SalesJsonLd({
+  course,
+  page,
+  slug,
+  faq,
+  v2,
+}: {
+  course: Course;
+  page: SalesPage;
+  slug: string;
+  faq?: { question: string; answer: string }[];
+  /** página nova (layout v2): preço de v2.pricing */
+  v2?: boolean;
+}) {
   const teacher = getInstructor(course.instructor);
   return (
     <>
@@ -31,10 +44,10 @@ export default function SalesJsonLd({ course, page, slug, faq }: { course: Cours
             ? {
                 offers: {
                   "@type": "Offer",
-                  price: resolvePrice(course).price.toFixed(2),
+                  price: (v2 ? resolvePageV2Price(course, page) : resolvePrice(course)).price.toFixed(2),
                   priceCurrency: "BRL",
                   category: "Paid",
-                  ...(page.promo?.endsAt ? { priceValidUntil: page.promo.endsAt.slice(0, 10) } : {}),
+                  ...(!(v2 && page.v2?.pricing) && page.promo?.endsAt ? { priceValidUntil: page.promo.endsAt.slice(0, 10) } : {}),
                   ...(course.href ? { url: course.href, availability: "https://schema.org/InStock" } : {}),
                 },
               }

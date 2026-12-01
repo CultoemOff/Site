@@ -141,8 +141,7 @@ export const COURSES: Course[] = [
     // rev 13: relação final de aulas (10 módulos, 44 vídeos) + certificado de 6 h no "inclui"
     // rev 14: só o link de compra (pedido do Jonas em 01/11/2026); o resto do painel fica como está
     // rev 15: preço R$ 53, sem parcelamento até conferir o valor (o escopo "price" também regrava o status, que não mudou)
-    // rev 16: fim da Black November (pedido do Jonas em 01/12/2026): R$ 70, ainda promocional em relação ao preço cheio
-    rev: 16,
+    rev: 15,
     revScope: "price",
     // Depoimentos de alunos reais, com uso do nome autorizado (confirmado pelo Jonas em 07/10/2026; texto como ele mandou).
     // Depois de publicados, quem manda é o painel.
@@ -170,7 +169,7 @@ export const COURSES: Course[] = [
     // Os valores precisam ser iguais aos do checkout da Hotmart.
     // R$ 53 desde 02/11/2026 (antes R$ 59). O parcelamento antigo (8x de R$ 8,58) era do preço de R$ 59:
     // fica fora do site até o Jonas conferir o novo valor da parcela no checkout da Hotmart.
-    price: 70,
+    price: 53,
     priceFrom: 138.8,
     instructor: "jonas-silva",
     includes: [
@@ -294,10 +293,11 @@ export const COURSES: Course[] = [
     ],
     appliedTo: ["OBS Studio", "NDI", "Câmeras PTZ", "Placas de captura", "Holyrics", "SPresenter", "Reaper", "YouTube", "Facebook"],
     diagram: "live",
-    // R$ 84 desde 01/12/2026 (Black November: R$ 67); preço padrão R$ 117.
+    // Black November: R$ 67 desde 02/11/2026 (antes R$ 77); preço padrão R$ 117.
     // Parcelamento conferido pelo Jonas na Hotmart em 02/11/2026 (12x de R$ 6,93).
-    price: 84,
+    price: 67,
     priceFrom: 117,
+    installments: { count: 12, value: 6.93 },
     // rev 1: grava no banco preço, módulos/aplicações e o que está incluso
     // rev 2: preço da Black November, inscrições abertas e link de compra da Hotmart
     // rev 3: link de compra trocado (pedido do Jonas em 29/10/2026)
@@ -310,9 +310,8 @@ export const COURSES: Course[] = [
     // rev 10: 3 aulas práticas no módulo 2 (webcam, DJI Action 4, Sony ZV-E10): 47 aulas + extra
     // rev 11: "47 aulas + bônus Reaper"
     // rev 12: subtítulo do card com "Curso de OBS Studio para igrejas" (só o subtítulo)
-    // rev 13: fim da Black November (pedido do Jonas em 01/12/2026): R$ 84, ainda promocional; sem parcelamento até conferir o valor na Hotmart
-    rev: 13,
-    revScope: "price",
+    rev: 12,
+    revScope: "tagline",
     instructor: "jonas-silva",
     includes: [
       "Certificado de conclusão",

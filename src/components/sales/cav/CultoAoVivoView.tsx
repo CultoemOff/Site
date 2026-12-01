@@ -5,7 +5,7 @@ import { formatInstallments, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
 import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC } from "@/config/site";
-import { resolvePrice } from "@/lib/pricing";
+import { resolvePageV2Price } from "@/lib/pricing";
 import Countdown from "../Countdown";
 import ExitPopup from "../ExitPopup";
 import SalesVideo from "../SalesVideo";
@@ -58,7 +58,7 @@ const PATH: { label: string; d: React.ReactNode; on?: boolean }[] = [
 export default function CultoAoVivoView({ course, page }: { course: Course; page: SalesPage }) {
   const v2 = page.v2!;
   const teacher = getInstructor(course.instructor);
-  const { price, priceFrom, off, promo, installments } = resolvePrice(course);
+  const { price, priceFrom, off, promo, installments } = resolvePageV2Price(course, page);
   const endsAt = promo?.endsAt;
   const promoOn = Boolean(promo);
   const hasLink = Boolean(course.href);

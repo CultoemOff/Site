@@ -1,5 +1,5 @@
 import type { Course } from "@/config/courses";
-import { SALES_PAGES } from "@/config/salesPages";
+import { SALES_PAGES, type SalesPage } from "@/config/salesPages";
 
 export type ResolvedPrice = {
   /** preço que a pessoa paga agora */
@@ -39,4 +39,17 @@ export function resolvePrice(
     promo: promo ? { label: promo.label, endsAt: promo.endsAt } : undefined,
     installments,
   };
+}
+
+/**
+ * Preço das páginas novas (layout v2): usa `v2.pricing` quando existe (promocional, sem prazo e sem contagem);
+ * senão, o mesmo de resolvePrice.
+ */
+export function resolvePageV2Price(course: Pick<Course, "id" | "price" | "priceFrom" | "installments">, page: SalesPage): ResolvedPrice {
+  const p = page.v2?.pricing;
+  if (!p || !(p.price > 0)) return resolvePrice(course);
+  const full = course.priceFrom && course.priceFrom > p.price ? course.priceFrom : undefined;
+  const installments = p.installments && p.installments.count > 1 && p.installments.value > 0 ? p.installments : undefined;
+  if (!full) return { price: p.price, off: 0, installments };
+  return { price: p.price, priceFrom: full, off: Math.round((1 - p.price / full) * 100), promo: { label: p.label }, installments };
 }

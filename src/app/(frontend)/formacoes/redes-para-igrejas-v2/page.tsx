@@ -28,7 +28,7 @@ export default async function RedesV2() {
   if (!page?.v2 || !course) notFound();
   return (
     <>
-      <SalesJsonLd course={course} page={page} slug={SLUG} faq={page.v2.faq} />
+      <SalesJsonLd course={course} page={page} slug={SLUG} faq={page.v2.faq} v2 />
       <main id="conteudo" tabIndex={-1} className="cav-main">
         <RedesView course={course} page={page} />
       </main>

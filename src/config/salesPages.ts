@@ -52,6 +52,11 @@ export type SalesV2 = {
   terminal?: { text: string; kind?: "cmd" | "out" | "ok" }[];
   /** perguntas visíveis na página (e só elas no FAQPage) */
   faq: { question: string; answer: string }[];
+  /**
+   * Preço só desta página nova (no lugar do preço do curso), ainda promocional em relação ao preço cheio (priceFrom),
+   * sem prazo e sem contagem. Pedido do Jonas em 01/12/2026: o preço novo vale só nas páginas novas.
+   */
+  pricing?: { price: number; label: string; installments?: { count: number; value: number } };
 };
 
 export type SalesPage = {
@@ -255,6 +260,8 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     utmifyPixelId: "6ad77e62256bb057ce2da149",
     // layout novo com textos curtos (pacote do Jonas de 01/12/2026), em teste em /formacoes/redes-para-igrejas-v2
     v2: {
+      // R$ 70 (Black November + R$ 17)
+      pricing: { price: 70, label: "Preço promocional" },
       subheadline: "Entenda a rede por trás da câmera, da mesa e da live. Sem depender de TI.",
       compare: [
         { before: "Wi-Fi caindo no meio do culto", after: "Rede da técnica separada dos visitantes", anim: "wifi" },
@@ -320,8 +327,9 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     videoVertical: true,
     videoSize: { width: 720, height: 1218 },
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026);
-    // fim da Black November (01/12/2026): preço novo ainda promocional, sem prazo e sem contagem
-    promo: { label: "Preço promocional" },
+    // a contagem mostra o tempo até a meia-noite de cada dia (ver COUNTDOWN_DAILY em config/site.ts);
+    // depois do prazo o site volta sozinho ao preço cheio (priceFrom)
+    promo: { label: "Preço Black November", endsAt: "2026-12-06T23:59:59-03:00" },
     // faixa de números e seção "Você se reconhece?": removidas a pedido do Jonas (29/10/2026)
     showProof: false,
     // promessa + temas (prévia aprovada pelo Jonas antes de publicar)
@@ -858,7 +866,7 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     ],
   },
   // Culto ao Vivo com Excelência: vendas abertas, listada em /formacoes desde 23/10/2026 (substitui "Áudio para Live").
-  // Preço promocional R$ 84 desde 01/12/2026 (preço padrão R$ 117). Link de compra da Hotmart em src/config/courses.ts.
+  // Black November: R$ 67 (preço padrão R$ 117). Link de compra da Hotmart em src/config/courses.ts.
   "culto-ao-vivo-com-excelencia": {
     seo: {
       title: "Curso de OBS Studio para igrejas: transmissão de culto ao vivo no YouTube",
@@ -902,6 +910,8 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     exitPitch: "Você está a um passo de colocar o culto no ar sem susto.",
     // layout novo com textos curtos (pacote do Jonas de 01/12/2026), em teste em /formacoes/culto-ao-vivo-v2
     v2: {
+      // R$ 84 (Black November + R$ 17); sem valor de parcela até conferir na Hotmart
+      pricing: { price: 84, label: "Preço promocional" },
       subheadline: "Câmeras, áudio, cenas, letras e PTZ, na realidade de igrejas pequenas e médias.",
       compare: [
         { before: "A live trava no meio do culto", after: "Bitrate certo para a sua internet", anim: "spin" },
@@ -937,8 +947,8 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     },
     heroNote: { icon: "monitorPlay", text: "Feito para PC simples, poucas câmeras, internet de operadora e equipe voluntária." },
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026); sem o "até 30/11" no selo;
-    // fim da Black November (01/12/2026): preço novo ainda promocional, sem prazo e sem contagem
-    promo: { label: "Preço promocional" },
+    // a contagem mostra o tempo até a meia-noite de cada dia; depois do prazo volta ao preço cheio
+    promo: { label: "Preço Black November", endsAt: "2026-12-06T23:59:59-03:00" },
     cashLabel: "no Pix",
     ctaWithPrice: true,
     seals: true,

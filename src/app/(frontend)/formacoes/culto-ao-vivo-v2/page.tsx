@@ -28,7 +28,7 @@ export default async function CultoAoVivoV2() {
   if (!page?.v2 || !course) notFound();
   return (
     <>
-      <SalesJsonLd course={course} page={page} slug={SLUG} faq={page.v2.faq} />
+      <SalesJsonLd course={course} page={page} slug={SLUG} faq={page.v2.faq} v2 />
       <main id="conteudo" tabIndex={-1} className="cav-main">
         <CultoAoVivoView course={course} page={page} />
       </main>
