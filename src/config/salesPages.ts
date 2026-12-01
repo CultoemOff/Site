@@ -24,6 +24,36 @@ export type SalesModule = {
 export const moduleLessons = (m: SalesModule) => Math.max(m.items.length, m.count ?? 0);
 export const lessonCount = (modules: SalesModule[]) => modules.reduce((n, m) => n + moduleLessons(m), 0);
 
+/**
+ * Layout novo (v2) da página de venda, com textos curtos (Culto ao Vivo e Redes, rascunhos de 01/12/2026, fora do Google).
+ * Os demais dados (módulos, provas, preço, fotos, bônus) vêm dos campos normais da página.
+ */
+export type SalesV2 = {
+  subheadline: string;
+  /** pares de problema e solução, com a animação do ícone */
+  compare: { before: string; after: string; anim: "spin" | "eq" | "grid" | "people" | "wifi" | "cable" | "cart" }[];
+  /** textos curtos das fotos do monitor (mesma ordem de inside.frames) */
+  frameTexts: string[];
+  /** títulos curtos das avaliações, pelo nome do aluno */
+  proofTitles: Record<string, string>;
+  /** legenda depois do nome (padrão: "aluno do curso") */
+  proofCaptions?: Record<string, string>;
+  /** nome curto do bônus (módulo extra) */
+  bonusTitle?: string;
+  /** itens da oferta depois da contagem de aulas */
+  offerItems: string[];
+  /** miniaturas dos bônus na oferta (mesma ordem das imagens de materials.items) */
+  bonusCards?: { tag: string; title: string }[];
+  /** frase do popup de saída (no lugar de exitPitch) */
+  exitPitch?: string;
+  /** diagrama da rede: equipamentos ligados ao switch, com o IP (rua + casa) */
+  devices?: { name: string; ip: string }[];
+  /** linhas do terminal animado: [texto, tipo] */
+  terminal?: { text: string; kind?: "cmd" | "out" | "ok" }[];
+  /** perguntas visíveis na página (e só elas no FAQPage) */
+  faq: { question: string; answer: string }[];
+};
+
 export type SalesPage = {
   /** título principal (promessa) */
   headline: string;
@@ -63,21 +93,7 @@ export type SalesPage = {
    * Layout novo (v2) da página, com textos curtos. Só a Culto ao Vivo tem, por enquanto (rascunho de 01/12/2026,
    * em /formacoes/culto-ao-vivo-v2, fora do Google). Os demais dados (módulos, provas, preço, fotos) vêm dos campos normais.
    */
-  v2?: {
-    subheadline: string;
-    /** pares de problema e solução, com a animação do ícone */
-    compare: { before: string; after: string; anim: "spin" | "eq" | "grid" | "people" }[];
-    /** textos curtos das fotos do monitor (mesma ordem de inside.frames) */
-    frameTexts: string[];
-    /** títulos curtos das avaliações, pelo nome do aluno */
-    proofTitles: Record<string, string>;
-    /** nome curto do bônus */
-    bonusTitle: string;
-    /** itens da oferta depois das aulas e do bônus */
-    offerItems: string[];
-    /** perguntas visíveis na página (e só elas no FAQPage) */
-    faq: { question: string; answer: string }[];
-  };
+  v2?: SalesV2;
   /** frases de promessa em destaque, logo depois dos números (cartões grandes com ícone) */
   highlights?: { icon: IconName; title: string; text: string }[];
   /** "além das aulas": comunidade e curso que cresce (cartões com mini-ilustração) */
@@ -237,6 +253,64 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     },
     // pixel da UTMify (script enviado pelo Jonas em 20/10/2026); carrega sempre
     utmifyPixelId: "6ad77e62256bb057ce2da149",
+    // layout novo com textos curtos (pacote do Jonas de 01/12/2026), em teste em /formacoes/redes-para-igrejas-v2
+    v2: {
+      subheadline: "Entenda a rede por trás da câmera, da mesa e da live. Sem depender de TI.",
+      compare: [
+        { before: "Wi-Fi caindo no meio do culto", after: "Rede da técnica separada dos visitantes", anim: "wifi" },
+        { before: "Desligar e ligar tudo de novo", after: "Saber onde está o problema", anim: "spin" },
+        { before: "Câmera travando no cabo longo", after: "Vídeo pela rede, com NDI", anim: "cable" },
+        { before: "Comprar sem saber se funciona", after: "Switch, roteador e cabo certos", anim: "cart" },
+      ],
+      frameTexts: [
+        "Cada conceito vira um desenho simples.",
+        "O que digitar e como ler a resposta.",
+        "Câmeras, telas e outras fontes no OBS.",
+        "Portas, cabos e LEDs de perto.",
+      ],
+      proofTitles: {
+        "Nathalia Dantas": "Achava que era só para profissionais de TI.",
+        "Adilson L.": "Até me interessei pelo tema.",
+        "Ricardo M.": "O Jonas responde as dúvidas muito rápido.",
+      },
+      proofCaptions: { "Nathalia Dantas": "aluna do curso" },
+      offerItems: ["Projeto final com OBS, NDI e PTZ", "Certificado de 6 horas", "Comunidade para tirar dúvidas", "Acesso vitalício"],
+      bonusCards: [
+        { tag: "Bônus 1 · PDF", title: "A cola do técnico" },
+        { tag: "Bônus 2 · Planilha", title: "Documentação da rede" },
+      ],
+      exitPitch: "Você está a um passo de parar de reiniciar tudo.",
+      // IPs de exemplo; o .148 é o da aula "A regra de ouro"
+      devices: [
+        { name: "Câmera PTZ", ip: "192.168.0.148" },
+        { name: "Mesa digital", ip: "192.168.0.20" },
+        { name: "PC da live", ip: "192.168.0.10" },
+        { name: "PC da projeção", ip: "192.168.0.11" },
+      ],
+      terminal: [
+        { text: "C:\\> ping 192.168.0.148", kind: "cmd" },
+        { text: "Resposta de 192.168.0.148: bytes=32 tempo<1ms TTL=64" },
+        { text: "Resposta de 192.168.0.148: bytes=32 tempo<1ms TTL=64" },
+        { text: "Resposta de 192.168.0.148: bytes=32 tempo<1ms TTL=64" },
+        { text: "A câmera respondeu. O problema não é a rede.", kind: "ok" },
+      ],
+      faq: [
+        { question: "Preciso saber alguma coisa de rede antes?", answer: "Não. Começa do zero, com exemplos reais de culto." },
+        {
+          question: "O curso ajuda com o Wi-Fi da igreja que cai no culto?",
+          answer: "Sim. Tem um módulo inteiro de Wi-Fi: canais, sinal, mesh e a rede de visitantes separada da técnica.",
+        },
+        { question: "Ensina a ligar câmera IP PTZ e NDI no OBS Studio?", answer: "Sim. NDI, PTZ no OBS e um projeto final com áudio e vídeo NDI." },
+        { question: "Mostra como configurar o roteador?", answer: "Sim. Vivo, Claro e TP-Link, na prática." },
+        { question: "Preciso de algum equipamento?", answer: "Só um computador e a rede de casa ou da igreja." },
+        {
+          question: "Tem certificado?",
+          answer: "Sim, de 6 horas. Estudantes de TI podem usar como horas complementares, conforme as regras da faculdade.",
+        },
+        { question: "Posso parcelar?", answer: "Sim, no cartão. As parcelas aparecem no checkout da Hotmart." },
+        { question: "E se eu não gostar?", answer: "Você tem 7 dias de garantia, com reembolso de 100%." },
+      ],
+    },
     headline: "Pare de reiniciar tudo e torcer para funcionar.",
     subheadline: "Entenda a rede por trás da câmera, da mesa e da live, e resolva os problemas do culto sem depender de TI.",
     // vídeo de apresentação (versão provisória enviada pelo Jonas em 09/10/2026), convertido para a web:

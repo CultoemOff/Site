@@ -11,6 +11,7 @@ import ExitPopup from "../ExitPopup";
 import SalesVideo from "../SalesVideo";
 import CavCountUp from "./CavCountUp";
 import CavMonitor from "./CavMonitor";
+import { Check, Chev, CompareIcon, Seals, Star } from "./parts";
 import "../sales.css";
 import "./cav.css";
 
@@ -19,22 +20,6 @@ import "./cav.css";
  * das aulas, caminho do sinal e faixas de temas. Animações só em CSS (param com "reduzir movimento").
  * Os dados vêm de SALES_PAGES["culto-ao-vivo-com-excelencia"] (com o bloco v2) e do curso.
  */
-
-const Star = () => (
-  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-    <path d="m12 2 3 6.6 7 .8-5.2 4.8 1.5 7L12 17.6l-6.3 3.6 1.5-7L2 9.4l7-.8z" />
-  </svg>
-);
-const Chev = () => (
-  <svg className="cav-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m6 9 6 6 6-6" />
-  </svg>
-);
-const Check = () => (
-  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="m5 12 5 5 9-10" />
-  </svg>
-);
 
 /** caminho do sinal, da câmera ao YouTube (o OBS em destaque) */
 const PATH: { label: string; d: React.ReactNode; on?: boolean }[] = [
@@ -70,40 +55,6 @@ const PATH: { label: string; d: React.ReactNode; on?: boolean }[] = [
   },
 ];
 
-function CompareIcon({ anim }: { anim: "spin" | "eq" | "grid" | "people" }) {
-  if (anim === "eq")
-    return (
-      <span className="cav-eq">
-        <i />
-        <i />
-        <i />
-      </span>
-    );
-  if (anim === "spin")
-    return (
-      <svg className="cav-spin" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round">
-        <path d="M12 3a9 9 0 1 1-9 9" />
-      </svg>
-    );
-  if (anim === "grid")
-    return (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
-        <rect x="3" y="3" width="8" height="8" rx="1.5" />
-        <rect className="cav-pulse" x="13" y="3" width="8" height="8" rx="1.5" />
-        <rect x="3" y="13" width="8" height="8" rx="1.5" />
-        <rect x="13" y="13" width="8" height="8" rx="1.5" />
-      </svg>
-    );
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="9" cy="8" r="3" />
-      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
-      <circle className="cav-pulse" cx="17" cy="9" r="2.4" />
-      <path className="cav-pulse" d="M16 14.2c2.9.2 5 2.6 5 5.8" />
-    </svg>
-  );
-}
-
 export default function CultoAoVivoView({ course, page }: { course: Course; page: SalesPage }) {
   const v2 = page.v2!;
   const teacher = getInstructor(course.instructor);
@@ -118,6 +69,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
   const lessons = lessonCount(page.modules);
   const mods = page.modules.length;
   const extra = page.extraModule;
+  const bonusTitle = v2.bonusTitle ?? extra?.title ?? "";
   const rating = page.trust?.rating ? Number(page.trust.rating) : 0;
   const ratingTxt = page.trust?.rating?.replace(".", ",");
   const learn = page.learn?.items ?? [];
@@ -196,28 +148,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
                 </span>
               )}
             </a>
-            <ul className="cav-seals">
-              <li>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z" />
-                  <path d="m9 12 2 2 4-4" />
-                </svg>
-                Garantia de {GUARANTEE_DAYS} dias
-              </li>
-              <li>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="5" y="11" width="14" height="9" rx="2" />
-                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
-                </svg>
-                Compra segura pela Hotmart
-              </li>
-              <li>
-                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M13 3 5 14h6l-1 7 8-11h-6z" />
-                </svg>
-                Acesso imediato
-              </li>
-            </ul>
+            <Seals />
           </div>
         </div>
       </section>
@@ -298,7 +229,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
             <h2 id="cav-aulas" className="cav-h2">
               Demonstrações reais na tela do OBS.
             </h2>
-            <CavMonitor frames={frames} />
+            <CavMonitor frames={frames} variant="pgm" />
           </div>
         </section>
       )}
@@ -340,7 +271,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
             <details className="cav-acc cav-acc--bonus">
               <summary>
                 <span className="cav-acc__num">BÔNUS</span>
-                <span className="cav-acc__title">{v2.bonusTitle}</span>
+                <span className="cav-acc__title">{bonusTitle}</span>
                 <span className="cav-acc__count">{moduleLessons(extra)} aulas</span>
                 <Chev />
               </summary>
@@ -406,7 +337,9 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
                 ) : null}
                 <p className="cav-reviews__title">{v2.proofTitles[p.name] ?? p.title}</p>
                 <blockquote>{p.text}</blockquote>
-                <figcaption>{p.name} · aluno do curso</figcaption>
+                <figcaption>
+                  {p.name} · {v2.proofCaptions?.[p.name] ?? "aluno do curso"}
+                </figcaption>
               </figure>
             ))}
           </div>
@@ -431,7 +364,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
             {extra && (
               <li>
                 <Check />
-                Bônus: {v2.bonusTitle.charAt(0).toLowerCase() + v2.bonusTitle.slice(1)}
+                Bônus: {bonusTitle.charAt(0).toLowerCase() + bonusTitle.slice(1)}
               </li>
             )}
             {v2.offerItems.map((it) => (

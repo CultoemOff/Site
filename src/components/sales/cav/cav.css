@@ -926,6 +926,234 @@
   padding-bottom: 76px;
 }
 
+/* ==========================================================
+   Redes para Igrejas (mesmo layout, peças de rede)
+   ========================================================== */
+.cav-live--ok i {
+  background: var(--cav-green);
+  box-shadow: 0 0 8px var(--cav-green);
+}
+.cav-d1 {
+  animation-delay: 0.2s;
+}
+.cav-d2 {
+  animation-delay: 0.4s;
+}
+.cav-d3 {
+  animation-delay: 0.6s;
+}
+
+/* diagrama: internet → roteador → switch, e o switch descendo para os equipamentos */
+.rd-net {
+  display: flex;
+  flex-direction: column;
+}
+.cav-path--net .cav-path__line {
+  left: 16.6%;
+  right: 16.6%;
+}
+.cav-path--net .cav-path__line i {
+  animation-duration: 2.4s;
+}
+.rd-net__drop {
+  align-self: flex-end;
+  width: 2px;
+  height: 26px;
+  margin: 4px 16.6% 4px 0;
+  background: repeating-linear-gradient(to bottom, var(--signal) 0 6px, transparent 6px 12px);
+  background-size: 2px 12px;
+  animation: cav-flow 0.6s linear infinite;
+}
+.rd-net__devices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.rd-net__devices li {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--cav-line);
+  background: var(--cav-card2);
+}
+.rd-net__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.rd-net__name i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cav-green);
+  box-shadow: 0 0 8px var(--cav-green);
+  animation: cav-blink 1.4s infinite;
+}
+.cav-ip {
+  font: 500 13px/1.2 var(--font-mono), monospace;
+  color: var(--signal);
+}
+.cav-ip b {
+  font-weight: 500;
+  color: var(--cav-yellow);
+}
+.rd-net__note {
+  font-size: 15px;
+  color: var(--cav-soft);
+}
+.rd-street {
+  color: var(--signal);
+}
+.rd-house {
+  color: var(--cav-yellow);
+}
+
+/* terminal */
+.cav-term {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #2a3142;
+  background: #0b0d12;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.cav-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #2a3142;
+  background: #181d28;
+  font: 500 11px/1 var(--font-mono), monospace;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-term__bar > span {
+  display: flex;
+  gap: 5px;
+}
+.cav-term__bar i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff5d5d;
+}
+.cav-term__bar i:nth-child(2) {
+  background: var(--cav-yellow);
+}
+.cav-term__bar i:nth-child(3) {
+  background: var(--cav-green);
+}
+.cav-term__body {
+  padding: 12px 14px;
+  font: 500 11px/1.75 var(--font-mono), monospace;
+}
+.cav-term__body p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted-on-dark, #a9b6d6);
+  transition: opacity 0.2s;
+}
+.cav-term__body .cav-term__cmd {
+  color: var(--text-on-dark, #eaf0ff);
+}
+.cav-term__body .cav-term__ok {
+  color: var(--cav-green);
+}
+.cav-term__body .is-off {
+  opacity: 0;
+}
+
+/* monitor com borda azul e LED na miniatura ativa */
+.cav-monitor--net .cav-monitor__pgm {
+  border-color: var(--electric);
+}
+.cav-monitor--net .cav-monitor__thumbs button.is-on {
+  border-color: var(--electric);
+}
+.cav-monitor--net .cav-monitor__thumbs span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.cav-monitor--net .cav-monitor__thumbs span i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #56607a;
+}
+.cav-monitor--net .cav-monitor__thumbs button.is-on span i {
+  background: var(--cav-green);
+}
+
+/* bônus na oferta */
+.cav-bonus {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cav-bonus figure {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--cav-line2);
+  background: var(--abyss);
+}
+.cav-bonus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 0 0;
+}
+.cav-bonus figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.cav-bonus figcaption span {
+  font: 500 10px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cav-yellow);
+}
+
+/* versículo */
+.cav-verse {
+  margin-top: 8px !important;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-verse cite {
+  display: block;
+  margin-top: 4px;
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--signal);
+}
+@keyframes cav-flow {
+  to {
+    background-position: 0 12px;
+  }
+}
+
 /* ---------- animações ---------- */
 @keyframes cav-blink {
   0%,

@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
  * Número da faixa do topo que conta de zero até o valor ao abrir a página (1,4 s, desacelerando).
  * O servidor já entrega o valor final: sem JavaScript ou com "reduzir movimento", ele fica parado.
  */
-export default function CavCountUp({ value, decimals = 0 }: { value: number; decimals?: number }) {
+export default function CavCountUp({ value, decimals = 0, prefix = "" }: { value: number; decimals?: number; prefix?: string }) {
   const [k, setK] = useState(1);
 
   useEffect(() => {
@@ -24,5 +24,5 @@ export default function CavCountUp({ value, decimals = 0 }: { value: number; dec
   }, []);
 
   const n = value * k;
-  return <>{decimals ? n.toFixed(decimals).replace(".", ",") : String(Math.round(n))}</>;
+  return <>{prefix + (decimals ? n.toFixed(decimals).replace(".", ",") : String(Math.round(n)))}</>;
 }

@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 type Frame = { src: string; alt: string; title: string; text: string };
 
 /**
- * Monitor de corte com as fotos das aulas: troca de foto sozinho a cada 3 s (só quando está na tela);
+ * Monitor com as fotos das aulas: troca de foto sozinho a cada 3 s (só quando está na tela);
  * ao tocar numa miniatura, fica nela e para de trocar. Sem JavaScript, fica na primeira foto.
+ * "pgm" = monitor de corte (borda vermelha, selo PGM, "CAM 1"); "net" = borda azul e LED verde na miniatura ativa.
  */
-export default function CavMonitor({ frames }: { frames: Frame[] }) {
+export default function CavMonitor({ frames, variant = "pgm" }: { frames: Frame[]; variant?: "pgm" | "net" }) {
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -31,7 +32,7 @@ export default function CavMonitor({ frames }: { frames: Frame[] }) {
   const cur = frames[active];
   return (
     <div ref={setRoot} className="cav-monitor-wrap">
-      <div className="cav-monitor">
+      <div className={`cav-monitor cav-monitor--${variant}`}>
         <div className="cav-monitor__pgm">
           {frames.map((f, i) => (
             <Image
@@ -45,10 +46,12 @@ export default function CavMonitor({ frames }: { frames: Frame[] }) {
               aria-hidden={i === active ? undefined : true}
             />
           ))}
-          <span className="cav-monitor__tag">
-            <i aria-hidden="true" />
-            PGM
-          </span>
+          {variant === "pgm" && (
+            <span className="cav-monitor__tag">
+              <i aria-hidden="true" />
+              PGM
+            </span>
+          )}
         </div>
         <div className="cav-monitor__thumbs">
           {frames.map((f, i) => (
@@ -64,7 +67,10 @@ export default function CavMonitor({ frames }: { frames: Frame[] }) {
               }}
             >
               <Image src={f.src} alt="" fill sizes="190px" loading="lazy" />
-              <span>CAM {i + 1}</span>
+              <span>
+                {variant === "net" ? <i aria-hidden="true" /> : "CAM "}
+                {i + 1}
+              </span>
             </button>
           ))}
         </div>
