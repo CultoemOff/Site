@@ -6,8 +6,8 @@ import { COUNTDOWN_DAILY } from "@/config/site";
 type Props = {
   /** data/hora em que a promoção termina (ISO, com fuso: 2026-11-30T23:59:59-03:00) */
   endsAt: string;
-  /** "boxes" = blocos grandes; "inline" = texto corrido */
-  variant?: "boxes" | "inline";
+  /** "boxes" = blocos grandes; "inline" = texto corrido; "hms" = três blocos pequenos (hora, minuto, segundo) */
+  variant?: "boxes" | "inline" | "hms";
   className?: string;
 };
 
@@ -48,6 +48,17 @@ export default function Countdown({ endsAt, variant = "boxes", className = "" }:
     return (
       <span className={`cd-inline ${className}`} role="timer" aria-label={label}>
         {p ? `${p.d}d ${pad(p.h)}h ${pad(p.m)}m ${pad(p.s)}s` : "--d --h --m --s"}
+      </span>
+    );
+  }
+  if (variant === "hms") {
+    // horas totais (com a contagem diária, nunca passa de 24)
+    const hh = p ? pad(p.d * 24 + p.h) : "--";
+    return (
+      <span className={`cd-hms ${className}`} role="timer" aria-label={label}>
+        <span aria-hidden="true">{hh}h</span>
+        <span aria-hidden="true">{p ? pad(p.m) : "--"}m</span>
+        <span aria-hidden="true">{p ? pad(p.s) : "--"}s</span>
       </span>
     );
   }

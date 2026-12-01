@@ -59,6 +59,25 @@ export type SalesPage = {
   ogImage?: string;
   /** frase do popup de saída ("Você está a um passo de ...") */
   exitPitch?: string;
+  /**
+   * Layout novo (v2) da página, com textos curtos. Só a Culto ao Vivo tem, por enquanto (rascunho de 01/12/2026,
+   * em /formacoes/culto-ao-vivo-v2, fora do Google). Os demais dados (módulos, provas, preço, fotos) vêm dos campos normais.
+   */
+  v2?: {
+    subheadline: string;
+    /** pares de problema e solução, com a animação do ícone */
+    compare: { before: string; after: string; anim: "spin" | "eq" | "grid" | "people" }[];
+    /** textos curtos das fotos do monitor (mesma ordem de inside.frames) */
+    frameTexts: string[];
+    /** títulos curtos das avaliações, pelo nome do aluno */
+    proofTitles: Record<string, string>;
+    /** nome curto do bônus */
+    bonusTitle: string;
+    /** itens da oferta depois das aulas e do bônus */
+    offerItems: string[];
+    /** perguntas visíveis na página (e só elas no FAQPage) */
+    faq: { question: string; answer: string }[];
+  };
   /** frases de promessa em destaque, logo depois dos números (cartões grandes com ícone) */
   highlights?: { icon: IconName; title: string; text: string }[];
   /** "além das aulas": comunidade e curso que cresce (cartões com mini-ilustração) */
@@ -808,6 +827,41 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     utmifyPixelId: "6ad77e62256bb057ce2da149",
     ogImage: "/images/formacoes/culto-ao-vivo-og.jpg",
     exitPitch: "Você está a um passo de colocar o culto no ar sem susto.",
+    // layout novo com textos curtos (pacote do Jonas de 01/12/2026), em teste em /formacoes/culto-ao-vivo-v2
+    v2: {
+      subheadline: "Câmeras, áudio, cenas, letras e PTZ, na realidade de igrejas pequenas e médias.",
+      compare: [
+        { before: "A live trava no meio do culto", after: "Bitrate certo para a sua internet", anim: "spin" },
+        { before: "Áudio ruim ou atrasado", after: "Som limpo e em sincronia", anim: "eq" },
+        { before: "Cenas bagunçadas", after: "Cenas e letras no lugar", anim: "grid" },
+        { before: "Tudo depende de uma pessoa", after: "Qualquer voluntário opera", anim: "people" },
+      ],
+      frameTexts: [
+        "O equipamento de verdade, explicado na tela.",
+        "Cenas e controle PTZ, passo a passo.",
+        "Os tipos lado a lado, para escolher pelo orçamento.",
+        "OBS, câmeras e som da live juntos.",
+      ],
+      proofTitles: {
+        "Daniel F.": "Entendi o sistema da minha igreja.",
+        "José A.": "Refiz todas as minhas cenas.",
+        "AD TI": "Muito melhor que outros mais caros.",
+      },
+      bonusTitle: "O áudio da live no Reaper",
+      offerItems: ["Certificado de conclusão", "Comunidade para tirar dúvidas", "Acesso vitalício, com as aulas novas"],
+      faq: [
+        { question: "Preciso de equipamento caro?", answer: "Não. O curso parte do PC, das câmeras e da mesa de som que a igreja já tem." },
+        { question: "Serve para PC fraco?", answer: "Sim. Você aprende a ajustar encoder e bitrate ao que o seu PC e a sua internet aguentam." },
+        { question: "Ensina câmera PTZ e NDI no OBS Studio?", answer: "Sim. Tem NDI e DistroAV no OBS e um módulo inteiro de controle PTZ." },
+        { question: "Ensina a fazer live no YouTube e no Facebook?", answer: "Sim, inclusive nas duas plataformas ao mesmo tempo." },
+        {
+          question: "Funciona com a mesa de som da minha igreja?",
+          answer: "Sim. Tem aula com mesa analógica, e o bônus de Reaper mostra como ligar a mesa no computador.",
+        },
+        { question: "Tem certificado? Por quanto tempo tenho acesso?", answer: "Certificado de conclusão e acesso vitalício, com as aulas novas." },
+        { question: "E se eu não gostar?", answer: "Você tem 7 dias de garantia. É só pedir o reembolso dentro do prazo." },
+      ],
+    },
     heroNote: { icon: "monitorPlay", text: "Feito para PC simples, poucas câmeras, internet de operadora e equipe voluntária." },
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026); sem o "até 30/11" no selo;
     // a contagem mostra o tempo até a meia-noite de cada dia; depois do prazo volta ao preço cheio

@@ -1,0 +1,1006 @@
+/* ==========================================================
+   Culto ao Vivo com Excelência: layout novo (v2)
+   Celular primeiro (390 px), quase sem media queries: flex-wrap e grid auto-fit.
+   ========================================================== */
+.cav {
+  --cav-card: #0c1a3a;
+  --cav-card2: #0c1630;
+  --cav-line: #1c2b52;
+  --cav-line2: #24376b;
+  --cav-yellow: #ffd43b;
+  --cav-ink: #1a1400;
+  --cav-red: #ff3b4e;
+  --cav-green: #35d07f;
+  --cav-soft: #c9d4ee;
+  background: var(--night);
+  color: var(--text-on-dark, #eaf0ff);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+.cav *,
+.cav *::before,
+.cav *::after {
+  box-sizing: border-box;
+}
+.cav :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.cav h1,
+.cav h2,
+.cav h3,
+.cav p,
+.cav figure,
+.cav blockquote,
+.cav dl,
+.cav dd {
+  margin: 0;
+}
+.cav-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cav-kicker {
+  font: 500 12px/1.4 var(--font-mono), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+.cav-h2 {
+  font: 700 clamp(26px, 3.4vw, 40px) / 1.12 var(--font-display), sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.cav-sec {
+  padding: 44px 0;
+}
+.cav-sec--alt {
+  background: var(--abyss);
+}
+
+/* ---------- botões amarelos ---------- */
+.cav-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 14px 20px;
+  border-radius: 14px;
+  background: var(--cav-yellow);
+  color: var(--cav-ink);
+  font: 700 18px/1.2 var(--font-display), sans-serif;
+  text-decoration: none;
+  text-align: center;
+  transition: transform 0.2s;
+}
+.cav-cta:hover {
+  color: var(--cav-ink);
+  transform: translateY(-2px);
+}
+.cav-cta--stack {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 58px;
+  box-shadow: 0 10px 30px rgba(255, 212, 59, 0.22);
+}
+.cav-cta--stack span {
+  font: 600 13px/1.3 var(--font-sans), sans-serif;
+}
+.cav-cta--ring {
+  min-height: 58px;
+  font-size: 19px;
+  animation: cav-ring 2.2s ease-out infinite;
+}
+.cav-cta--final {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ---------- contagem h/m/s ---------- */
+.cd-hms {
+  display: inline-flex;
+  gap: 5px;
+  font: 500 14px/1 var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cd-hms span {
+  background: #0b0d12;
+  color: var(--cav-yellow);
+  border-radius: 6px;
+  padding: 4px 7px;
+}
+
+/* ---------- faixa amarela ---------- */
+.cav-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+  padding: 9px 16px;
+  background: var(--cav-yellow);
+  color: var(--cav-ink);
+  font-weight: 700;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* ---------- cabeçalho ---------- */
+.cav-head {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cav-head__logo {
+  height: 42px;
+  width: auto;
+}
+.cav-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border: 1px solid var(--cav-line);
+  border-radius: 999px;
+  background: var(--cav-card2);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cav-pill svg,
+.cav-stars svg {
+  color: var(--cav-yellow);
+}
+
+/* ---------- topo ---------- */
+.cav-hero {
+  padding: 18px 20px 40px;
+}
+.cav-hero__in {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  animation: cav-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cav-hero__text {
+  flex: 1 1 340px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cav-hero h1 {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-weight: inherit;
+}
+.cav-hero__title {
+  font: 700 clamp(33px, 5vw, 58px) / 1.06 var(--font-display), sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.cav-hero__sub {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--cav-soft);
+}
+.cav-video {
+  position: relative;
+  flex: 0 1 270px;
+  width: 100%;
+  max-width: 270px;
+  margin: 0 auto;
+}
+.cav-video .sp-player__frame {
+  border-radius: 20px;
+  border: 2px solid var(--cav-line2);
+  box-shadow: 0 24px 70px rgba(59, 140, 255, 0.25);
+}
+.cav-video .sp-video__play {
+  width: 76px;
+  height: 76px;
+  color: var(--cav-ink);
+  background: var(--cav-yellow);
+  box-shadow: none;
+  animation: cav-ring 1.8s ease-out infinite;
+}
+.cav-video .sp-video__play svg {
+  width: 30px;
+  height: 30px;
+}
+/* "Assista com som": embaixo, para não ficar em cima do selo AO VIVO */
+.cav-video .sp-player__hint {
+  top: auto;
+  bottom: 14px;
+}
+.cav-live {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: rgba(5, 10, 24, 0.82);
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+  color: #fff;
+  pointer-events: none;
+}
+.cav-live i,
+.cav-monitor__tag i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cav-red);
+  animation: cav-blink 1.2s infinite;
+}
+.cav-hero__buy {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cav-seals {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  font-size: 13px;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-seals li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cav-seals svg {
+  color: var(--cav-green);
+}
+
+/* ---------- faixa de números ---------- */
+.cav-stats {
+  padding: 18px 20px;
+  background: var(--abyss);
+  border-block: 1px solid var(--cav-line);
+}
+.cav-stats dl {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+.cav-stats dl > div {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 5px;
+}
+.cav-stats dd {
+  font: 700 30px/1 var(--font-display), sans-serif;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+.cav-stats dt {
+  font-size: 12px;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+
+/* ---------- caminho do sinal ---------- */
+.cav-path {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+}
+.cav-path__line {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 22px;
+  height: 2px;
+  background: var(--cav-line2);
+}
+.cav-path__line i {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--cav-yellow);
+  box-shadow: 0 0 12px var(--cav-yellow);
+  animation: cav-run 3.2s linear infinite;
+}
+.cav-path > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.cav-path__ico {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #101d42;
+  border: 1px solid var(--cav-line2);
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-path .is-on .cav-path__ico {
+  background: var(--electric);
+  border-color: var(--electric);
+  color: var(--night);
+}
+.cav-path__label {
+  font: 500 10px/1.25 var(--font-mono), monospace;
+  text-align: center;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-path .is-on .cav-path__label {
+  color: var(--text-on-dark, #eaf0ff);
+}
+
+/* ---------- problema e solução ---------- */
+.cav-pairs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px;
+}
+.cav-pairs li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--cav-line);
+  background: var(--cav-card);
+}
+.cav-pairs__ico {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: #101d42;
+  color: var(--signal);
+}
+.cav-pairs p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.cav-pairs s {
+  font-size: 13px;
+  color: #ff9a88;
+}
+.cav-pairs strong {
+  font-size: 15px;
+  line-height: 1.3;
+}
+.cav-spin {
+  animation: cav-spin 1.1s linear infinite;
+}
+.cav-pulse {
+  animation: cav-pulse 1.6s infinite;
+}
+.cav-eq {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+}
+.cav-eq i {
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+  background: currentColor;
+  animation: cav-eq 0.9s ease-in-out infinite alternate;
+}
+.cav-eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.cav-eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+/* ---------- monitor de corte ---------- */
+.cav-monitor-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cav-monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid #2a3142;
+  background: #10141c;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.cav-monitor__pgm {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 2px solid var(--cav-red);
+  background: #000;
+}
+.cav-monitor__pgm img {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.cav-monitor__pgm img.is-on {
+  opacity: 1;
+}
+.cav-monitor__tag {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--cav-red);
+  font: 500 10px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  color: #fff;
+}
+.cav-monitor__tag i {
+  width: 6px;
+  height: 6px;
+  background: #fff;
+}
+.cav-monitor__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.cav-monitor__thumbs button {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 2px solid #2a3142;
+  background: #000;
+  cursor: pointer;
+}
+.cav-monitor__thumbs button.is-on {
+  border-color: var(--cav-red);
+}
+.cav-monitor__thumbs img {
+  object-fit: cover;
+}
+.cav-monitor__thumbs span {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgba(5, 10, 24, 0.85);
+  font: 500 9px/1 var(--font-mono), monospace;
+  color: #fff;
+}
+.cav-monitor__cap {
+  min-height: 48px;
+}
+.cav-monitor__cap strong {
+  display: block;
+  font: 700 17px/1.3 var(--font-display), sans-serif;
+}
+.cav-monitor__cap span {
+  font-size: 14px;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+
+/* ---------- faixas de temas ---------- */
+.cav-sec--full > .cav-wrap + .cav-lanes,
+.cav-lanes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  overflow: hidden;
+}
+.cav-lane {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  animation: cav-marquee 38s linear infinite;
+}
+.cav-lane--b {
+  animation-duration: 44s;
+  animation-direction: reverse;
+}
+.cav-lane span {
+  flex: none;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--cav-line2);
+  background: #101d42;
+  font-size: 13px;
+  font-weight: 600;
+  color: #dfe6f7;
+  white-space: nowrap;
+}
+
+/* ---------- acordeões (módulos e perguntas) ---------- */
+.cav-mods {
+  gap: 6px;
+}
+.cav-mods h3 {
+  margin: 8px 0 6px;
+  font: 700 18px/1.2 var(--font-display), sans-serif;
+}
+.cav-acc {
+  border-radius: 12px;
+  border: 1px solid var(--cav-line);
+  background: var(--cav-card);
+}
+.cav-acc summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 13px 14px;
+  list-style: none;
+  cursor: pointer;
+}
+.cav-acc summary::-webkit-details-marker {
+  display: none;
+}
+.cav-chev {
+  flex: none;
+  color: var(--muted-on-dark, #a9b6d6);
+  transition: transform 0.2s;
+}
+.cav-acc[open] .cav-chev {
+  transform: rotate(180deg);
+}
+.cav-acc__num {
+  flex: none;
+  font: 500 12px/1 var(--font-mono), monospace;
+  color: var(--signal);
+}
+.cav-acc__title {
+  flex: 1;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.cav-acc__count {
+  flex: none;
+  padding: 5px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--cav-line2);
+  font: 500 10px/1 var(--font-mono), monospace;
+  color: var(--muted-on-dark, #a9b6d6);
+  white-space: nowrap;
+}
+.cav-acc ol {
+  margin: 0;
+  padding: 0 14px 14px 44px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-acc--bonus {
+  border-color: var(--cav-yellow);
+}
+.cav-acc--bonus .cav-acc__num {
+  color: var(--cav-yellow);
+}
+.cav-faq {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cav-faq summary {
+  gap: 12px;
+  padding: 15px 14px;
+}
+.cav-faq h3 {
+  flex: 1;
+  font: 600 15px/1.3 var(--font-sans), sans-serif;
+}
+.cav-faq details > p {
+  padding: 0 14px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+
+/* ---------- professor ---------- */
+.cav-teacher {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+}
+.cav-teacher > img {
+  flex: 0 0 132px;
+  width: 132px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--electric);
+}
+.cav-teacher__who {
+  flex: 1 1 180px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cav-teacher__who h2 {
+  font: 700 24px/1.12 var(--font-display), sans-serif;
+}
+.cav-teacher__who p:last-child {
+  font-size: 14px;
+  color: var(--cav-soft);
+}
+.cav-teacher__stats {
+  flex: 1 1 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.cav-teacher__stats p {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--cav-line);
+  background: var(--cav-card2);
+}
+.cav-teacher__stats strong {
+  display: block;
+  font: 700 26px/1 var(--font-display), sans-serif;
+  color: var(--cav-yellow);
+}
+.cav-teacher__stats span {
+  font-size: 13px;
+  color: var(--cav-soft);
+}
+
+/* ---------- avaliações (carrossel nativo) ---------- */
+.cav-reviews {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 0 max(20px, calc((100% - 720px) / 2));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 max(20px, calc((100% - 720px) / 2));
+  scrollbar-width: none;
+}
+.cav-reviews::-webkit-scrollbar {
+  display: none;
+}
+.cav-reviews figure {
+  flex: none;
+  width: 82%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--cav-line);
+  background: var(--cav-card);
+  scroll-snap-align: start;
+}
+.cav-stars {
+  display: flex;
+  gap: 3px;
+}
+.cav-reviews__title {
+  font: 700 16px/1.25 var(--font-display), sans-serif;
+}
+.cav-reviews blockquote {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--cav-soft);
+}
+.cav-reviews figcaption {
+  font-size: 13px;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+
+/* ---------- oferta ---------- */
+.cav-offer {
+  max-width: 520px;
+  margin: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 20px;
+  border-radius: 20px;
+  border: 2px solid var(--cav-yellow);
+  background: var(--cav-card2);
+  box-shadow: 0 24px 70px rgba(255, 212, 59, 0.12);
+}
+@media (min-width: 560px) {
+  .cav-offer {
+    margin: 0 auto;
+  }
+}
+.cav-offer__promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.cav-offer__promo > span:first-child {
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--cav-yellow);
+  color: var(--cav-ink);
+}
+.cav-offer__promo .cd-hms {
+  font-size: 11px;
+}
+.cav-offer h2 {
+  font: 700 26px/1.12 var(--font-display), sans-serif;
+  letter-spacing: -0.01em;
+}
+.cav-offer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: #dfe6f7;
+}
+.cav-offer__list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.cav-offer__list svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--cav-green);
+}
+.cav-offer__price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 12px;
+  border-top: 1px solid var(--cav-line);
+}
+.cav-offer__price s {
+  font-size: 15px;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-offer__price p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+}
+.cav-offer__price strong {
+  font: 700 48px/1.05 var(--font-display), sans-serif;
+  color: var(--cav-yellow);
+}
+.cav-offer__price p span,
+.cav-offer__price > span {
+  font-size: 15px;
+  color: var(--cav-soft);
+}
+.cav-offer__price > span {
+  font-size: 14px;
+}
+.cav-guarantee {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid #1f5a45;
+  background: #0a1e1a;
+}
+.cav-guarantee > span {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--cav-green);
+  font: 700 20px/1 var(--font-display), sans-serif;
+  color: var(--cav-green);
+}
+.cav-guarantee p {
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--cav-soft);
+}
+.cav-guarantee strong {
+  color: var(--text-on-dark, #eaf0ff);
+}
+
+/* ---------- chamada final ---------- */
+.cav-final {
+  margin-top: 22px !important;
+  font: 700 clamp(24px, 3.2vw, 36px) / 1.14 var(--font-display), sans-serif;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  text-align: center;
+}
+
+/* ---------- barra fixa ---------- */
+.cav-sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--cav-line2);
+  background: rgba(5, 10, 24, 0.96);
+}
+.cav-sticky p {
+  flex: 0 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.cav-sticky s {
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--muted-on-dark, #a9b6d6);
+}
+.cav-sticky strong {
+  font: 700 19px/1.15 var(--font-display), sans-serif;
+  color: var(--cav-yellow);
+  white-space: nowrap;
+}
+.cav-sticky .cav-cta {
+  flex: 0 1 220px;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* rodapé do site logo abaixo: espaço para a barra fixa não cobrir */
+.cav-main + footer {
+  padding-bottom: 76px;
+}
+
+/* ---------- animações ---------- */
+@keyframes cav-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes cav-run {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+@keyframes cav-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes cav-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 212, 59, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 18px rgba(255, 212, 59, 0);
+  }
+}
+@keyframes cav-rise {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes cav-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cav-eq {
+  from {
+    transform: scaleY(0.3);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes cav-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cav *,
+  .cav *::before,
+  .cav *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* sem movimento, as faixas de temas viram linhas que quebram */
+  .cav-lane {
+    width: auto;
+    flex-wrap: wrap;
+    padding: 0 20px;
+  }
+  .cav-lane span[aria-hidden="true"] {
+    display: none;
+  }
+}
