@@ -9,14 +9,8 @@ export const COMBO_PAGE = {
   /** link da oferta do combo na Hotmart (enviado pelo Jonas em 25/11/2026) */
   checkoutUrl: "https://pay.hotmart.com/S108668812U",
   /** preço do combo (oferta própria), pedido do Jonas em 25/11/2026; 0 = Culto ao Vivo + valor do Redes no carrinho */
-  price: 82,
-  /** página nova do combo (layout v2, pacote do Jonas de 01/12/2026): rascunho fora do Google; a faixa amarela do site leva a ela */
-  v2Slug: "combo-culto-ao-vivo-e-redes-v2",
-  /**
-   * Preço do combo na página nova (R$ 98, pedido do Jonas em 01/12/2026): promocional, sem prazo e sem contagem.
-   * Os preços de cada curso na página nova vêm de v2.pricing em salesPages.ts (R$ 84 e R$ 70).
-   */
-  priceV2: 98,
+  // R$ 98 desde 01/12/2026 (Black November: R$ 82); promocional, sem prazo e sem contagem
+  price: 98,
   /** vídeo do topo (reel do combo, enviado pelo Jonas em 25/11/2026; provisório até ele mandar outro) */
   video: {
     src: "/videos/combo-culto-ao-vivo-e-redes.mp4",

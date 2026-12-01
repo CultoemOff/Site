@@ -139,7 +139,7 @@ export default function CourseCatalog({ courses }: { courses: Course[] }) {
           <p className="catalog__promo" data-reveal>
             <span className="catalog__promo-dot" aria-hidden="true" />
             <span>
-              <strong>Black November</strong> em {promos.length === 1 ? "uma formação" : `${promos.length} formações`}:{" "}
+              <strong>Preço promocional</strong> em {promos.length === 1 ? "uma formação" : `${promos.length} formações`}:{" "}
               {promos.map((c, i) => (
                 <span key={c.id}>
                   {i > 0 && (i === promos.length - 1 ? " e " : ", ")}

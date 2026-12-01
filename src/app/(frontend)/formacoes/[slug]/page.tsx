@@ -4,6 +4,8 @@ import ViewportFx from "@/components/fx/ViewportFx";
 import Footer from "@/components/layout/Footer";
 import SalesJsonLd from "@/components/sales/SalesJsonLd";
 import SalesPageView from "@/components/sales/SalesPageView";
+import CultoAoVivoView from "@/components/sales/cav/CultoAoVivoView";
+import RedesView from "@/components/sales/cav/RedesView";
 import { isListed } from "@/config/courses";
 import { SALES_PAGES } from "@/config/salesPages";
 import { getCourses, getSiteSettings } from "@/lib/cms";
@@ -45,6 +47,19 @@ export default async function CourseSalesPage({ params }: Props) {
   const [data, settings] = await Promise.all([load(slug), getSiteSettings()]);
   if (!data) notFound();
   const { course, page } = data;
+  // layout novo (v2): Culto ao Vivo (OBS Studio para Igrejas) e Redes, oficiais desde 01/12/2026
+  const V2 = page.v2 ? (slug === "redes-para-igrejas" ? RedesView : slug === "culto-ao-vivo-com-excelencia" ? CultoAoVivoView : null) : null;
+  if (V2) {
+    return (
+      <>
+        <SalesJsonLd course={course} page={page} slug={slug} faq={page.v2!.faq} v2 />
+        <main id="conteudo" tabIndex={-1} className="cav-main">
+          <V2 course={course} page={page} />
+        </main>
+        <Footer settings={settings} minimal />
+      </>
+    );
+  }
   return (
     <>
       <SalesJsonLd course={course} page={page} slug={slug} />

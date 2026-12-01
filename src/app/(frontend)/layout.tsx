@@ -102,8 +102,8 @@ export default async function FrontendLayout({ children }: Readonly<{ children: 
   const comboBump = combo ? courses.find((c) => c.id === combo.bump) : undefined;
   // preço cheio dos dois cursos separados (o "de" riscado)
   const comboFull = comboMain && comboBump ? (comboMain.priceFrom ?? comboMain.price) + (comboBump.priceFrom ?? comboBump.price) : 0;
-  const comboOff = comboFull > COMBO_PAGE.priceV2 && COMBO_PAGE.priceV2 > 0 ? Math.round((1 - COMBO_PAGE.priceV2 / comboFull) * 100) : 0;
-  const promoHref = `${SITE_URL.includes("localhost") ? "" : SITE_URL}/formacoes/${COMBO_PAGE.v2Slug}`;
+  const comboOff = comboFull > COMBO_PAGE.price && COMBO_PAGE.price > 0 ? Math.round((1 - COMBO_PAGE.price / comboFull) * 100) : 0;
+  const promoHref = `${SITE_URL.includes("localhost") ? "" : SITE_URL}/formacoes/${COMBO_PAGE.slug}`;
   const gaId = safeGaId(settings.gaId);
   const pixelId = safePixelId(settings.metaPixelId);
 
@@ -125,7 +125,7 @@ export default async function FrontendLayout({ children }: Readonly<{ children: 
           <SitePromoBar
             label="Preço promocional"
             off={comboOff}
-            courseId={COMBO_PAGE.v2Slug}
+            courseId={COMBO_PAGE.slug}
             title="Combo OBS Studio + Redes para Igrejas"
             product="Combo OBS Studio + Redes"
             href={promoHref}

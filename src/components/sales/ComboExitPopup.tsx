@@ -9,7 +9,7 @@ import ExitPopup from "./ExitPopup";
  */
 export default function ComboExitPopup({ courses, location }: { courses: Course[]; location: string }) {
   const combo = COMBO;
-  const price = COMBO_PAGE.priceV2;
+  const price = COMBO_PAGE.price;
   if (!combo || !(price > 0)) return null;
   const main = courses.find((c) => c.id === combo.main);
   const bump = courses.find((c) => c.id === combo.bump);
@@ -23,14 +23,14 @@ export default function ComboExitPopup({ courses, location }: { courses: Course[
     <ExitPopup
       id="combo"
       productName={`Combo ${short(main)} + ${short(bump)}`}
-      itemId={COMBO_PAGE.v2Slug}
+      itemId={COMBO_PAGE.slug}
       location={location}
       badge="Preço promocional"
       title={`Antes de sair: ${off}% de desconto nos dois cursos`}
       text={`${short(main)} (a live do culto no OBS) + ${short(bump)} (a rede que segura a live), numa compra só, com 2 certificados e acesso vitalício.`}
       priceFrom={formatPrice(full)}
       price={formatPrice(price)}
-      ctaHref={`/formacoes/${COMBO_PAGE.v2Slug}`}
+      ctaHref={`/formacoes/${COMBO_PAGE.slug}`}
       ctaLabel="Ver o combo"
     />
   );

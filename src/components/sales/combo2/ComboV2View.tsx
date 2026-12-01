@@ -21,7 +21,7 @@ import "./combo2.css";
 /**
  * Página nova do combo (layout v2, pacote do Jonas de 01/12/2026): fundo claro com cartões escuros, seletor de oferta
  * (combo, só OBS, só Redes), recibo "faça a conta", abas com os módulos dos dois cursos e três bônus.
- * Preços: combo em COMBO_PAGE.priceV2 e cada curso em v2.pricing (promocionais, sem prazo e sem contagem).
+ * Preços: combo em COMBO_PAGE.price e cada curso no preço dele (promocionais, sem prazo e sem contagem).
  * Os botões "Quero os dois" vão direto ao checkout do combo; o botão da oferta vai ao checkout da opção escolhida.
  */
 
@@ -102,7 +102,7 @@ export default function ComboV2View({ main, bump }: { main: Item; bump: Item }) 
   const pb = resolvePageV2Price(bump.course, bump.page).price;
   const fa = main.course.priceFrom ?? main.course.price;
   const fb = bump.course.priceFrom ?? bump.course.price;
-  const pc = COMBO_PAGE.priceV2;
+  const pc = COMBO_PAGE.price;
   const full = fa + fb;
   const sum = pa + pb;
   const lessonsA = lessonCount(main.page.modules);

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import ViewportFx from "@/components/fx/ViewportFx";
 import Footer from "@/components/layout/Footer";
-import ComboPageView from "@/components/sales/ComboPageView";
+import ComboV2View from "@/components/sales/combo2/ComboV2View";
 import { COMBO } from "@/config/courses";
 import { SALES_PAGES } from "@/config/salesPages";
 import { getCourses, getSiteSettings } from "@/lib/cms";
@@ -29,12 +28,11 @@ export default async function ComboPage() {
   if (!mainCourse || !bumpCourse || !mainPage || !bumpPage) notFound();
   return (
     <>
-      {/* página de venda sem o menu do site */}
-      <main id="conteudo" tabIndex={-1} className="sp-main">
-        <ComboPageView main={{ course: mainCourse, page: mainPage }} bump={{ course: bumpCourse, page: bumpPage }} />
+      {/* página de venda sem o menu do site; layout novo (v2) desde 01/12/2026 */}
+      <main id="conteudo" tabIndex={-1} className="cav-main">
+        <ComboV2View main={{ course: mainCourse, page: mainPage }} bump={{ course: bumpCourse, page: bumpPage }} />
       </main>
       <Footer settings={settings} minimal />
-      <ViewportFx />
     </>
   );
 }
