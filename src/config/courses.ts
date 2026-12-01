@@ -39,7 +39,7 @@ export const formatPrice = (value: number) =>
 /** Parcelamento: { count: 8, value: 10.03 } → "8x de R$ 10,03" */
 export const formatInstallments = (i: { count: number; value: number }) => `${i.count}x de ${formatPrice(i.value)}`;
 
-export type CourseRevScope = "price" | "href" | "testimonials" | "hours" | "topics" | "includes" | "question" | "tagline";
+export type CourseRevScope = "title" | "price" | "href" | "testimonials" | "hours" | "topics" | "includes" | "question" | "tagline";
 
 export type CourseDiagram = "network" | "analog" | "live" | "companion" | "dmx";
 
@@ -107,6 +107,11 @@ export const isListed = (course: Pick<Course, "id">) => !UNLISTED_COURSE_IDS.inc
 export const isInCatalog = (course: Pick<Course, "id">) => isListed(course) || CATALOG_ONLY_COURSE_IDS.includes(course.id);
 
 /** A formação tem preço para mostrar? (0 ou vazio = sem preço, como nas que ainda vão lançar) */
+/** subtítulo mostrado junto do nome da formação (o nome antigo, quando ela foi renomeada) */
+export const COURSE_SUBTITLE: Record<string, string> = {
+  "culto-ao-vivo-com-excelencia": "Culto ao Vivo com Excelência",
+};
+
 export const hasPrice = (course: Pick<Course, "price">) => course.price > 0;
 
 const ONLINE_1_ANO = (hours: number): CourseFormat => ({ mode: "Online", hours, access: "Acesso por 1 ano" });
@@ -273,7 +278,9 @@ export const COURSES: Course[] = [
   },
   {
     id: "culto-ao-vivo-com-excelencia",
-    title: "Culto ao Vivo com Excelência",
+    // nome novo desde 01/12/2026 (pedido do Jonas): "OBS Studio para Igrejas", com o antigo como subtítulo (COURSE_SUBTITLE);
+    // id e endereço continuam culto-ao-vivo-com-excelencia (anúncios, links e SEO)
+    title: "OBS Studio para Igrejas",
     // SEO (09/11/2026): o card diz o que o curso é, com o termo buscado "curso de OBS Studio para igrejas"
     tagline: "Curso de OBS Studio para igrejas: a live do culto do zero ao avançado.",
     summary:
@@ -310,8 +317,9 @@ export const COURSES: Course[] = [
     // rev 10: 3 aulas práticas no módulo 2 (webcam, DJI Action 4, Sony ZV-E10): 47 aulas + extra
     // rev 11: "47 aulas + bônus Reaper"
     // rev 12: subtítulo do card com "Curso de OBS Studio para igrejas" (só o subtítulo)
-    rev: 12,
-    revScope: "tagline",
+    // rev 13: nome novo "OBS Studio para Igrejas" (só o nome)
+    rev: 13,
+    revScope: "title",
     instructor: "jonas-silva",
     includes: [
       "Certificado de conclusão",

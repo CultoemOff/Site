@@ -89,7 +89,7 @@ for (const [i, c] of COURSES.entries()) {
       const scopes = c.revScope ? (Array.isArray(c.revScope) ? c.revScope : [c.revScope]) : [];
       if (scopes.length > 0) {
         // mudança dirigida: só os campos do(s) escopo(s); textos e demais campos do painel ficam como estão
-        const { price, priceFrom, installmentCount, installmentValue, status, href, contentRev, summary, topicsTitle, topics, appliedTo, includes, question, tagline } = data;
+        const { title, price, priceFrom, installmentCount, installmentValue, status, href, contentRev, summary, topicsTitle, topics, appliedTo, includes, question, tagline } = data;
         const hasTestimonials = Array.isArray(doc.testimonials) && doc.testimonials.length > 0;
         await retry(() =>
           payload.update({
@@ -97,6 +97,7 @@ for (const [i, c] of COURSES.entries()) {
             id: doc.id,
             data: {
               contentRev,
+              ...(scopes.includes("title") ? { title } : {}),
               ...(scopes.includes("price") ? { price, priceFrom, installmentCount, installmentValue, status } : {}),
               ...(scopes.includes("href") ? { href } : {}),
               ...(scopes.includes("topics") ? { summary, topicsTitle, topics, appliedTo } : {}),

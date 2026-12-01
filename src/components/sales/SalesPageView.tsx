@@ -4,7 +4,7 @@ import SalesTracking from "@/components/analytics/SalesTracking";
 import UtmifyPixel from "@/components/analytics/UtmifyPixel";
 import ArrowButton from "@/components/ui/ArrowButton";
 import Icon, { type IconName } from "@/components/ui/Icon";
-import { COMBO, COURSES, formatInstallments, formatPrice, type Course } from "@/config/courses";
+import { COMBO, COURSE_SUBTITLE, COURSES, formatInstallments, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesModule, type SalesPage } from "@/config/salesPages";
 import { GUARANTEE_DAYS, LOGO_H_SRC, LOGO_H_SIZE, type SiteSettingsData } from "@/config/site";
@@ -244,7 +244,10 @@ export default function SalesPageView({ course, page, audience, instagram }: Pro
                 <Image src={page.productLogo.src} alt={page.productLogo.alt} width={page.productLogo.width} height={page.productLogo.height} priority />
               </p>
             ) : (
-              <p className="sp-hero__course">{course.title}</p>
+              <p className="sp-hero__course">
+                {course.title}
+                {COURSE_SUBTITLE[course.id] && <small className="sp-hero__course-sub">{COURSE_SUBTITLE[course.id]}</small>}
+              </p>
             )}
             <Headline className="sp-hero__title">{page.headline}</Headline>
             <p className="sp-hero__sub">{page.subheadline}</p>

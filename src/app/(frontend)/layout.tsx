@@ -5,9 +5,8 @@ import CheckoutParams from "@/components/analytics/CheckoutParams";
 import SitePromoBar from "@/components/sales/SitePromoBar";
 import { COMBO_PAGE } from "@/config/comboPage";
 import { COMBO } from "@/config/courses";
-import { APPLE_ICON_SRC, ICON_SRC, SITE_DESCRIPTION, SITE_NAME, SITE_PROMO_COURSE_ID, SITE_TAGLINE } from "@/config/site";
+import { APPLE_ICON_SRC, ICON_SRC, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/config/site";
 import { getCourses, getSiteSettings } from "@/lib/cms";
-import { resolvePrice } from "@/lib/pricing";
 import { LITE_INLINE_SCRIPT } from "@/lib/perfMode";
 import { OG_IMAGE, SITE_URL, safeGaId, safePixelId } from "@/lib/seo";
 import "./globals.css";
@@ -97,16 +96,14 @@ export const viewport: Viewport = {
 
 export default async function FrontendLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [settings, courses] = await Promise.all([getSiteSettings(), getCourses()]);
-  // faixa amarela: desde 26/11/2026 leva à página do combo (o prazo e o selo seguem a promoção do Culto ao Vivo)
-  const promoCourse = courses.find((c) => c.id === SITE_PROMO_COURSE_ID);
-  const promoPrice = promoCourse ? resolvePrice(promoCourse) : undefined;
+  // faixa amarela: desde 01/12/2026 leva à página nova do combo (R$ 98, "Preço promocional", sem prazo nem contagem)
   const combo = COMBO; // cópia local: dentro das buscas o TypeScript perde a checagem de "não é null"
   const comboMain = combo ? courses.find((c) => c.id === combo.main) : undefined;
   const comboBump = combo ? courses.find((c) => c.id === combo.bump) : undefined;
-  const comboFull =
-    comboMain && comboBump ? (resolvePrice(comboMain).priceFrom ?? comboMain.price) + (resolvePrice(comboBump).priceFrom ?? comboBump.price) : 0;
-  const comboOff = comboFull > COMBO_PAGE.price && COMBO_PAGE.price > 0 ? Math.round((1 - COMBO_PAGE.price / comboFull) * 100) : 0;
-  const promoHref = `${SITE_URL.includes("localhost") ? "" : SITE_URL}/formacoes/${COMBO_PAGE.slug}`;
+  // preço cheio dos dois cursos separados (o "de" riscado)
+  const comboFull = comboMain && comboBump ? (comboMain.priceFrom ?? comboMain.price) + (comboBump.priceFrom ?? comboBump.price) : 0;
+  const comboOff = comboFull > COMBO_PAGE.priceV2 && COMBO_PAGE.priceV2 > 0 ? Math.round((1 - COMBO_PAGE.priceV2 / comboFull) * 100) : 0;
+  const promoHref = `${SITE_URL.includes("localhost") ? "" : SITE_URL}/formacoes/${COMBO_PAGE.v2Slug}`;
   const gaId = safeGaId(settings.gaId);
   const pixelId = safePixelId(settings.metaPixelId);
 
@@ -124,14 +121,13 @@ export default async function FrontendLayout({ children }: Readonly<{ children: 
         <a href="#conteudo" className="skip-link">
           Pular para o conteúdo
         </a>
-        {promoCourse && promoPrice?.promo && comboOff > 0 && (
+        {comboOff > 0 && (
           <SitePromoBar
-            label={promoPrice.promo.label}
+            label="Preço promocional"
             off={comboOff}
-            endsAt={promoPrice.promo.endsAt}
-            courseId={COMBO_PAGE.slug}
-            title="Combo Culto ao Vivo + Redes para Igrejas"
-            product="Combo Culto ao Vivo + Redes"
+            courseId={COMBO_PAGE.v2Slug}
+            title="Combo OBS Studio + Redes para Igrejas"
+            product="Combo OBS Studio + Redes"
             href={promoHref}
           />
         )}

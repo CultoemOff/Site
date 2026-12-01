@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 
-type Frame = { src: string; alt: string; title: string; text: string };
+/** `tag` (ex.: "OBS", "REDE"): no lugar de "CAM n" na miniatura e de "PGM" no selo; "REDE" fica azul, o resto amarelo */
+type Frame = { src: string; alt: string; title: string; text: string; tag?: string };
 
 /**
  * Monitor com as fotos das aulas: troca de foto sozinho a cada 3 s (só quando está na tela);
@@ -49,7 +50,7 @@ export default function CavMonitor({ frames, variant = "pgm" }: { frames: Frame[
           {variant === "pgm" && (
             <span className="cav-monitor__tag">
               <i aria-hidden="true" />
-              PGM
+              {cur.tag ?? "PGM"}
             </span>
           )}
         </div>
@@ -67,10 +68,14 @@ export default function CavMonitor({ frames, variant = "pgm" }: { frames: Frame[
               }}
             >
               <Image src={f.src} alt="" fill sizes="190px" loading="lazy" />
-              <span>
-                {variant === "net" ? <i aria-hidden="true" /> : "CAM "}
-                {i + 1}
-              </span>
+              {f.tag ? (
+                <span className={f.tag === "REDE" ? "is-net" : "is-obs"}>{f.tag}</span>
+              ) : (
+                <span>
+                  {variant === "net" ? <i aria-hidden="true" /> : "CAM "}
+                  {i + 1}
+                </span>
+              )}
             </button>
           ))}
         </div>

@@ -11,7 +11,7 @@ export const revalidate = 3600;
 
 // só por link (anúncios): fora do Google e do sitemap por enquanto
 export const metadata: Metadata = {
-  title: "Combo: Culto ao Vivo com Excelência + Redes para Igrejas",
+  title: "Combo: OBS Studio para Igrejas + Redes para Igrejas",
   description: "Os dois cursos juntos: OBS Studio e transmissão do culto ao vivo + redes, Wi-Fi, NDI e câmeras PTZ na igreja.",
   alternates: { canonical: "/formacoes/combo-culto-ao-vivo-e-redes" },
   robots: { index: false, follow: false },
