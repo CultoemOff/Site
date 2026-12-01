@@ -65,7 +65,8 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
   const buyHref = course.href ?? "#oferta";
   const priceShort = Number.isInteger(price) ? `R$ ${price}` : formatPrice(price);
   const fromShort = priceFrom ? (Number.isInteger(priceFrom) ? `R$ ${priceFrom}` : formatPrice(priceFrom)) : "";
-  const parcel = installments ? formatInstallments(installments) : "";
+  // sem valor de parcela cadastrado: texto genérico (as parcelas aparecem no checkout da Hotmart)
+  const parcel = installments ? formatInstallments(installments) : "parcelado";
   const lessons = lessonCount(page.modules);
   const mods = page.modules.length;
   const extra = page.extraModule;
@@ -98,7 +99,8 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
   return (
     <div className="cav">
       {/* ---------- faixa amarela com a contagem ---------- */}
-      {promoOn && (
+      {/* só com prazo: a faixa existe para a contagem */}
+      {promoOn && endsAt && (
         <div className="cav-bar" role="note">
           <span>{promoLabel} termina em</span>
           {timer}

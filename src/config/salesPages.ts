@@ -320,9 +320,8 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     videoVertical: true,
     videoSize: { width: 720, height: 1218 },
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026);
-    // a contagem mostra o tempo até a meia-noite de cada dia (ver COUNTDOWN_DAILY em config/site.ts);
-    // depois do prazo o site volta sozinho ao preço cheio (priceFrom)
-    promo: { label: "Preço Black November", endsAt: "2026-12-06T23:59:59-03:00" },
+    // fim da Black November (01/12/2026): preço novo ainda promocional, sem prazo e sem contagem
+    promo: { label: "Preço promocional" },
     // faixa de números e seção "Você se reconhece?": removidas a pedido do Jonas (29/10/2026)
     showProof: false,
     // promessa + temas (prévia aprovada pelo Jonas antes de publicar)
@@ -859,7 +858,7 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     ],
   },
   // Culto ao Vivo com Excelência: vendas abertas, listada em /formacoes desde 23/10/2026 (substitui "Áudio para Live").
-  // Black November: R$ 67 (preço padrão R$ 117). Link de compra da Hotmart em src/config/courses.ts.
+  // Preço promocional R$ 84 desde 01/12/2026 (preço padrão R$ 117). Link de compra da Hotmart em src/config/courses.ts.
   "culto-ao-vivo-com-excelencia": {
     seo: {
       title: "Curso de OBS Studio para igrejas: transmissão de culto ao vivo no YouTube",
@@ -938,8 +937,8 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     },
     heroNote: { icon: "monitorPlay", text: "Feito para PC simples, poucas câmeras, internet de operadora e equipe voluntária." },
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026); sem o "até 30/11" no selo;
-    // a contagem mostra o tempo até a meia-noite de cada dia; depois do prazo volta ao preço cheio
-    promo: { label: "Preço Black November", endsAt: "2026-12-06T23:59:59-03:00" },
+    // fim da Black November (01/12/2026): preço novo ainda promocional, sem prazo e sem contagem
+    promo: { label: "Preço promocional" },
     cashLabel: "no Pix",
     ctaWithPrice: true,
     seals: true,

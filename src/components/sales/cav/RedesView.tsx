@@ -110,7 +110,8 @@ export default function RedesView({ course, page }: { course: Course; page: Sale
   return (
     <div className="cav">
       {/* ---------- faixa amarela com a contagem ---------- */}
-      {promoOn && (
+      {/* só com prazo: a faixa existe para a contagem */}
+      {promoOn && endsAt && (
         <div className="cav-bar" role="note">
           <span>{promoLabel} termina em</span>
           {timer}
