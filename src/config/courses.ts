@@ -98,7 +98,13 @@ export type Course = {
  * Para liberar, é só tirar o id daqui.
  */
 export const UNLISTED_COURSE_IDS: string[] = ["bitfocus-companion", "audio-para-live"];
-export const isListed = (course: Pick<Course, "id">) => !UNLISTED_COURSE_IDS.includes(course.id);
+/**
+ * Formações que aparecem só no catálogo de /formacoes (como "em breve"), fora da home, ofertas, sitemap e dados para o Google.
+ * Mixagem de Live com Reaper: pedido do Jonas em 01/12/2026.
+ */
+export const CATALOG_ONLY_COURSE_IDS: string[] = ["mixagem-de-live-com-reaper"];
+export const isListed = (course: Pick<Course, "id">) => !UNLISTED_COURSE_IDS.includes(course.id) && !CATALOG_ONLY_COURSE_IDS.includes(course.id);
+export const isInCatalog = (course: Pick<Course, "id">) => isListed(course) || CATALOG_ONLY_COURSE_IDS.includes(course.id);
 
 /** A formação tem preço para mostrar? (0 ou vazio = sem preço, como nas que ainda vão lançar) */
 export const hasPrice = (course: Pick<Course, "price">) => course.price > 0;
@@ -345,6 +351,38 @@ export const COURSES: Course[] = [
     instructor: "cesar-augusto",
     format: ONLINE_1_ANO(10),
     status: "lancamento-em-breve",
+    href: "",
+  },
+  {
+    // curso do André Marcelo (página enviada pelo Jonas em 01/12/2026). Em /formacoes aparece como "em breve",
+    // sem link, sem preço e sem professor (pedido do Jonas); a página de venda fica no ar só pelo link.
+    // A grade de 9 módulos é proposta: confirmar com o André.
+    id: "mixagem-de-live-com-reaper",
+    title: "Mixagem de Live de Igreja com Reaper",
+    tagline: "O som da live tão bom quanto o do culto presencial.",
+    summary:
+      "Mixagem do áudio da transmissão no Reaper, do cabo que sai da mesa de som até o som que chega no YouTube. Com a mesa que a igreja já tem.",
+    question: "Por que o som está ótimo no templo e ruim na live?",
+    topicsTitle: "9 módulos",
+    topics: [
+      "Por que o som da live é ruim",
+      "Da mesa de som ao computador",
+      "Reaper do zero",
+      "Equalização",
+      "Compressão, gate e limiter",
+      "Ambiência e a igreja cantando",
+      "Master e volume da live",
+      "Do Reaper para o OBS",
+      "Operação no domingo",
+    ],
+    appliedTo: ["Reaper", "OBS Studio", "Mesas de som digitais", "Mesa analógica + interface", "YouTube"],
+    diagram: "live",
+    // sem preço até o lançamento (0 = o site não mostra preço)
+    price: 0,
+    rev: 1,
+    format: { mode: "Online", hours: 0, access: "" },
+    status: "lancamento-em-breve",
+    hideOnHome: true,
     href: "",
   },
 ];

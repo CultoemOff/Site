@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { isListed } from "@/config/courses";
+import { isInCatalog, isListed } from "@/config/courses";
 import ViewportFx from "@/components/fx/ViewportFx";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
@@ -21,10 +21,10 @@ export const metadata: Metadata = {
 export default async function FormacoesPage() {
   const [all, settings] = await Promise.all([getCourses(), getSiteSettings()]);
   // formações fora da lista (só pelo link direto) não aparecem aqui
-  const courses = all.filter(isListed);
+  const courses = all.filter(isInCatalog);
   return (
     <>
-      <JsonLd data={coursesJsonLd(courses)} />
+      <JsonLd data={coursesJsonLd(courses.filter(isListed))} />
       <Navbar />
       <main id="conteudo" tabIndex={-1} className="page-formacoes">
         <CourseCatalog courses={courses} />
