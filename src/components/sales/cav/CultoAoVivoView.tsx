@@ -63,6 +63,16 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
   const promoOn = Boolean(promo);
   const hasLink = Boolean(course.href);
   const buyHref = course.href ?? "#oferta";
+  // todos os botões "Quero me inscrever" levam direto ao checkout da Hotmart (pedido do Jonas em 01/12/2026)
+  const buy = (location: string) => ({
+    href: buyHref,
+    ...(hasLink ? { target: "_blank", rel: "noopener noreferrer" } : {}),
+    "data-track": "begin_checkout",
+    "data-track-label": course.title,
+    "data-track-id": course.id,
+    "data-track-value": price,
+    "data-track-location": location,
+  });
   const priceShort = Number.isInteger(price) ? `R$ ${price}` : formatPrice(price);
   const fromShort = priceFrom ? (Number.isInteger(priceFrom) ? `R$ ${priceFrom}` : formatPrice(priceFrom)) : "";
   // sem valor de parcela cadastrado: texto genérico (as parcelas aparecem no checkout da Hotmart)
@@ -140,7 +150,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
           )}
 
           <div className="cav-hero__buy">
-            <a className="cav-cta cav-cta--stack" href="#oferta">
+            <a className="cav-cta cav-cta--stack" {...buy("topo")}>
               <strong>Quero me inscrever por {priceShort}</strong>
               {(fromShort || parcel) && (
                 <span>
@@ -384,16 +394,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
             </p>
             {parcel && <span>ou {parcel} no cartão</span>}
           </div>
-          <a
-            className="cav-cta cav-cta--ring"
-            href={buyHref}
-            {...(hasLink ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            data-track="begin_checkout"
-            data-track-label={course.title}
-            data-track-id={course.id}
-            data-track-value={price}
-            data-track-location="oferta"
-          >
+          <a className="cav-cta cav-cta--ring" {...buy("oferta")}>
             Quero me inscrever
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -430,7 +431,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
           <p className="cav-final" data-track-view="final">
             {page.finalTitle}
           </p>
-          <a className="cav-cta cav-cta--final" href="#oferta">
+          <a className="cav-cta cav-cta--final" {...buy("final")}>
             Quero me inscrever por {priceShort}
           </a>
         </div>
@@ -442,7 +443,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
           {promoOn && fromShort && <s>de {fromShort}</s>}
           <strong>{priceShort}</strong>
         </p>
-        <a className="cav-cta" href="#oferta">
+        <a className="cav-cta" {...buy("barra fixa")}>
           Quero me inscrever
         </a>
       </div>
