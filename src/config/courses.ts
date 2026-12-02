@@ -147,7 +147,8 @@ export const COURSES: Course[] = [
     // rev 14: só o link de compra (pedido do Jonas em 01/11/2026); o resto do painel fica como está
     // rev 15: preço R$ 53, sem parcelamento até conferir o valor (o escopo "price" também regrava o status, que não mudou)
     // rev 16: R$ 70, preço promocional depois da Black November (página nova virou a oficial em 01/12/2026)
-    rev: 16,
+    // rev 17: R$ 67 (preço conferido pelo Jonas na Hotmart em 02/12/2026)
+    rev: 17,
     revScope: "price",
     // Depoimentos de alunos reais, com uso do nome autorizado (confirmado pelo Jonas em 07/10/2026; texto como ele mandou).
     // Depois de publicados, quem manda é o painel.
@@ -175,7 +176,7 @@ export const COURSES: Course[] = [
     // Os valores precisam ser iguais aos do checkout da Hotmart.
     // R$ 53 desde 02/11/2026 (antes R$ 59). O parcelamento antigo (8x de R$ 8,58) era do preço de R$ 59:
     // fica fora do site até o Jonas conferir o novo valor da parcela no checkout da Hotmart.
-    price: 70,
+    price: 67,
     priceFrom: 138.8,
     instructor: "jonas-silva",
     includes: [
@@ -319,8 +320,9 @@ export const COURSES: Course[] = [
     // rev 12: subtítulo do card com "Curso de OBS Studio para igrejas" (só o subtítulo)
     // rev 13: nome novo "OBS Studio para Igrejas" (só o nome)
     // rev 14: nome novo + preço R$ 84 sem parcelas (página nova virou a oficial em 01/12/2026)
-    rev: 14,
-    revScope: ["title", "price"],
+    // rev 15: link da oferta de R$ 84 na Hotmart (enviado pelo Jonas em 02/12/2026), com nome e preço
+    rev: 15,
+    revScope: ["title", "price", "href"],
     instructor: "jonas-silva",
     includes: [
       "Certificado de conclusão",
@@ -330,7 +332,8 @@ export const COURSES: Course[] = [
     format: { mode: "Online", hours: 0, access: "Acesso vitalício" },
     status: "inscricoes-abertas",
     // página de pagamento da Hotmart (enviada pelo Jonas em 29/10/2026)
-    href: "https://pay.hotmart.com/O108087815U?checkoutMode=10",
+    // oferta de R$ 84 (enviada pelo Jonas em 02/12/2026)
+    href: "https://pay.hotmart.com/O108087815U?off=7qj1wvh4&checkoutMode=10",
   },
   {
     id: "iluminacao-dmx-grandma2",

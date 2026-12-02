@@ -7,7 +7,8 @@
 export const COMBO_PAGE = {
   slug: "combo-culto-ao-vivo-e-redes",
   /** link da oferta do combo na Hotmart (enviado pelo Jonas em 25/11/2026) */
-  checkoutUrl: "https://pay.hotmart.com/S108668812U",
+  // oferta de R$ 98 (enviada pelo Jonas em 02/12/2026)
+  checkoutUrl: "https://pay.hotmart.com/S108668812U?off=cnexazvb",
   /** preço do combo (oferta própria), pedido do Jonas em 25/11/2026; 0 = Culto ao Vivo + valor do Redes no carrinho */
   // R$ 98 desde 01/12/2026 (Black November: R$ 82); promocional, sem prazo e sem contagem
   price: 98,
