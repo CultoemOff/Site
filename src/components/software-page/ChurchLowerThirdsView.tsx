@@ -9,6 +9,8 @@ const CLT = SOFTWARE.find((s) => s.id === "church-lower-thirds")!;
 
 /** endereço do painel (dock) para colar no OBS */
 export const CLT_DOCK_URL = "http://127.0.0.1:8795/dock";
+/** vídeo tutorial (enviado pelo Jonas em 04/12/2026), mostrado na tela de download */
+export const CLT_TUTORIAL_URL = "https://youtu.be/_jLnDHRpEuo";
 const VERSION = "1.0.0";
 const FILE = { windows: "Church-Lower-Thirds-Setup-1.0.0.exe", mac: "Church-Lower-Thirds-macOS-1.0.0.pkg" } as const;
 const MEDIA = "/images/softwares/church-lower-thirds";
@@ -138,6 +140,7 @@ export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, act
         platform={platform}
         source={CLT.id}
         productName={CLT.name}
+        tutorialUrl={CLT_TUTORIAL_URL}
         downloadUrl={platform === "mac" ? downloadUrlMac : downloadUrl}
         macRequirements=""
         panelUrl={CLT_DOCK_URL}
