@@ -40,8 +40,9 @@ export const SOFTWARE: Software[] = [
     area: "Câmeras",
     // textos do briefing do Jonas para a versão 0.9.0 (19/11/2026): não citar SPresenter nem vMix
     tagline: "Controle gratuito de câmeras PTZ pelo navegador.",
+    // resumo da versão 1.4.0 (documento do Jonas de 05/12/2026)
     description:
-      "Controle até 8 câmeras PTZ (pan, tilt, zoom, foco e presets com nome) dentro do OBS Studio, direto no navegador ou em qualquer software com fonte de navegador. Funciona com câmeras de rede (VISCA, ONVIF), seriais e USB como a OBSBOT Tiny 2, e aceita controle de videogame e Stream Deck.",
+      "Controle gratuito de câmeras PTZ dentro do OBS Studio. Rastreio automático pela imagem, controle de videogame, controle pelo celular, presets com nome e até 8 câmeras de rede, seriais ou USB. Para Windows e macOS.",
     features: [],
     worksWith: ["OBS Studio", "Navegador", "Software com fonte de navegador"],
     platforms: ["Windows 10 e 11 (64 bits)", "macOS 13.5 ou mais novo"],

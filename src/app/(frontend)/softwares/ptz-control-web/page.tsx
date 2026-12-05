@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ViewportFx from "@/components/fx/ViewportFx";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
-import PtzControlWebView from "@/components/software-page/PtzControlWebView";
+import PtzControlWebView, { PTZ_VERSION } from "@/components/software-page/PtzControlWebView";
 import { SOFTWARE } from "@/config/software";
 import ComboExitPopup from "@/components/sales/ComboExitPopup";
 import { getCourses, getSiteSettings } from "@/lib/cms";
@@ -16,7 +16,7 @@ const PTZ = SOFTWARE.find((s) => s.id === "ptz-control-web")!;
 export const metadata: Metadata = {
   title: "PTZ Control Web: controle gratuito de câmeras PTZ pelo navegador e no OBS Studio",
   description:
-    "Controle gratuito de até 8 câmeras PTZ dentro do OBS Studio ou no navegador: pan, tilt, zoom, foco e presets com nome. VISCA, ONVIF, USB (OBSBOT Tiny 2), controle de videogame e Stream Deck. Para Windows e macOS.",
+    "Controle gratuito de até 8 câmeras PTZ dentro do OBS Studio: rastreio automático da pessoa pela imagem, controle de videogame e pelo celular, presets com nome. VISCA, ONVIF, USB (OBSBOT Tiny 2), Stream Deck e Ulanzi. Para Windows e macOS.",
   alternates: { canonical: "/softwares/ptz-control-web" },
 };
 
@@ -34,7 +34,7 @@ export default async function PtzControlWebPage() {
           name: PTZ.name,
           applicationCategory: "MultimediaApplication",
           operatingSystem: "Windows 10, Windows 11, macOS 13.5",
-          softwareVersion: "0.9.0",
+          softwareVersion: PTZ_VERSION,
           offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
           description: PTZ.description,
           url: `${SITE_URL}/softwares/ptz-control-web`,

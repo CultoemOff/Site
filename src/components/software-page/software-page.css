@@ -1029,3 +1029,25 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* PTZ Control Web 1.4: rastreio, mapa do controle e controle pelo celular */
+.ptzp-caption {
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  color: #9fb0d6;
+  border-top: 1px solid rgba(110, 150, 255, 0.14);
+}
+.ptzp-shot--qr {
+  margin-top: 22px;
+}
+.ptzp-shot--phone {
+  max-width: 300px;
+  justify-self: center;
+  border-radius: 28px;
+}
+.ptzp-table--map {
+  margin-top: 22px;
+}
+.ptzp-table--map th {
+  width: 46%;
+}
