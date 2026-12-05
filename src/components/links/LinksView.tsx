@@ -9,6 +9,12 @@ import type { YouTubeVideo } from "@/lib/youtube";
 import LinksTracking from "./LinksTracking";
 import "./links.css";
 
+/** softwares grátis mostrados abaixo do link do site */
+const SOFTWARE_LINKS = [
+  { slug: "ptz-control-web", name: "PTZ Control Web" },
+  { slug: "church-lower-thirds", name: "Church Lower Thirds" },
+];
+
 /** Marca de origem nos links do próprio site (aparece no Analytics e segue até a Hotmart). */
 const FROM_BIO = "utm_source=links&utm_medium=bio";
 
@@ -105,7 +111,13 @@ function Thumb({ src }: { src: string }) {
   );
 }
 
-function IconThumb({ kind }: { kind: "youtube" | "ofertas" }) {
+function IconThumb({ kind }: { kind: "youtube" | "ofertas" | "site" }) {
+  if (kind === "site")
+    return (
+      <span className="lk__thumb lk__thumb--logo">
+        <Image src={LOGO_V_SRC} alt="" width={1040} height={1118} sizes="48px" />
+      </span>
+    );
   return (
     <span className={`lk__thumb lk__thumb--${kind}`}>
       {kind === "youtube" ? (
@@ -227,7 +239,41 @@ export default function LinksView({
     { key: "instagram" as const, label: "Instagram", href: settings.social.instagram },
     { key: "youtube" as const, label: "YouTube", href: settings.social.youtube },
     { key: "tiktok" as const, label: "TikTok", href: settings.social.tiktok },
+    // site principal (pedido do Jonas em 05/12/2026)
+    { key: "site" as const, label: "Site cultoemoff.com.br", href: `${MAIN_SITE_URL}/?${FROM_BIO}&utm_campaign=icone` },
   ].filter((s) => s.href);
+
+  // site, logo abaixo das formações: com o download grátis dos softwares (pedido do Jonas em 05/12/2026)
+  const site: Row = {
+    title: "cultoemoff.com.br",
+    text: "Site do Culto em Off, com softwares grátis para a igreja",
+    href: `${MAIN_SITE_URL}/?${FROM_BIO}&utm_campaign=site`,
+    track: "Site",
+    thumb: <IconThumb kind="site" />,
+    extra: (
+      <ul className="lk__downloads" aria-label="Download grátis">
+        {SOFTWARE_LINKS.map((s) => (
+          <li key={s.slug}>
+            <a
+              href={`${MAIN_SITE_URL}/softwares/${s.slug}?${FROM_BIO}&utm_campaign=software`}
+              data-track="click_link"
+              data-track-label={`Software ${s.name}`}
+              data-track-location="links"
+              data-track-position={2 + featured.length}
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13.2h10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              <span>
+                <strong>{s.name}</strong>
+                <small>Download grátis</small>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ),
+  };
 
   return (
     <main id="conteudo" className="lk" tabIndex={-1}>
@@ -267,8 +313,12 @@ export default function LinksView({
         ))}
 
         <ul className="lk__list">
+          <LinkRow row={site} position={2 + featured.length} />
+        </ul>
+
+        <ul className="lk__list">
           {rows.map((r, i) => (
-            <LinkRow key={r.title} row={r} position={i + 2 + featured.length} />
+            <LinkRow key={r.title} row={r} position={i + 3 + featured.length} />
           ))}
         </ul>
 

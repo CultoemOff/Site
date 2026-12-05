@@ -198,6 +198,19 @@ export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, act
               <a className="swp-hero__link" href="#elementos">
                 Ver o que vai para a tela
               </a>
+              {/* tutorial no YouTube (pedido do Jonas em 05/12/2026) */}
+              <a
+                className="swp-hero__link"
+                href={CLT_TUTORIAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="select_content"
+                data-track-label={`Tutorial ${CLT.name}`}
+                data-track-location="topo"
+              >
+                Assistir ao tutorial
+                <span className="sr-only"> (abre o YouTube em nova aba)</span>
+              </a>
             </div>
             <p className="ptzp-hero__fine">Windows 10 e 11 · macOS · OBS Studio · Gratuito</p>
           </div>
@@ -381,6 +394,21 @@ export default function ChurchLowerThirdsView({ downloadUrl, downloadUrlMac, act
             cadastra em 10 segundos e o download é liberado na hora.
           </p>
           <div className="ptzp-final__cta">{download("rodapé")}</div>
+          <p className="swp-lead">
+            Primeira vez?{" "}
+            <a
+              href={CLT_TUTORIAL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="select_content"
+              data-track-label={`Tutorial ${CLT.name}`}
+              data-track-location="rodapé"
+            >
+              Assista ao vídeo tutorial
+              <span className="sr-only"> (abre o YouTube em nova aba)</span>
+            </a>
+            .
+          </p>
           <p className="ptzp-credits">Desenvolvido pelo Culto em Off.</p>
         </div>
       </section>

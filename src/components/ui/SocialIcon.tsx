@@ -1,5 +1,5 @@
 /** Ícones simples das redes sociais (traço, herdam a cor do texto). */
-export default function SocialIcon({ name }: { name: "youtube" | "instagram" | "tiktok" | "facebook" }) {
+export default function SocialIcon({ name }: { name: "youtube" | "instagram" | "tiktok" | "facebook" | "site" }) {
   const common = {
     fill: "none",
     stroke: "currentColor",
@@ -25,6 +25,12 @@ export default function SocialIcon({ name }: { name: "youtube" | "instagram" | "
       {name === "facebook" && (
         <g {...common}>
           <path d="M14.5 20.5v-7h2.4l.4-2.8h-2.8V9c0-.8.3-1.4 1.4-1.4h1.5V5.1c-.3 0-1.2-.1-2.2-.1-2.2 0-3.6 1.3-3.6 3.7v2h-2.4v2.8h2.4v7" />
+        </g>
+      )}
+      {name === "site" && (
+        <g {...common}>
+          <circle cx="12" cy="12" r="8.5" />
+          <path d="M3.5 12h17M12 3.5c2.6 2.4 2.6 14.6 0 17M12 3.5c-2.6 2.4-2.6 14.6 0 17" />
         </g>
       )}
       {name === "tiktok" && (

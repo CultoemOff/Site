@@ -437,3 +437,51 @@
 .lk__feature + .lk__list {
   margin-top: 12px;
 }
+
+/* download grátis dos softwares, abaixo do link do site */
+.lk__downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: -2px 12px 12px;
+  padding: 0;
+  list-style: none;
+}
+.lk__downloads a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(110, 150, 255, 0.28);
+  background: rgba(59, 140, 255, 0.1);
+  color: inherit;
+  text-decoration: none;
+}
+.lk__downloads a:hover,
+.lk__downloads a:focus-visible {
+  border-color: #5bd0ff;
+}
+.lk__downloads svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: #5bd0ff;
+}
+.lk__downloads span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.lk__downloads strong {
+  font-size: 0.82rem;
+}
+.lk__downloads small {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6ee7b7;
+}
