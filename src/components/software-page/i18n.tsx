@@ -160,7 +160,7 @@ export const DL: Record<Lang, DlText> = {
     ptzSteps: {
       mac: [
         <>
-          <b>Double-click the downloaded file</b> (<code>PTZ-Control-Web-macOS.pkg</code>). The first time, macOS says it couldn't verify the
+          <b>Double-click the downloaded file</b> (<code>PTZ-Control-Web-macOS.pkg</code>). The first time, macOS says it couldn’t verify the
           file: click <b>Done</b> (not Move to Trash).
         </>,
         <>

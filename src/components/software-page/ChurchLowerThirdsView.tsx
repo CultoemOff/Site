@@ -341,10 +341,10 @@ const T: Record<Lang, Text> = {
           element, if you prefer to split them by scene.
         </>,
         <>
-          <b>The panel</b> is a dock inside OBS. That's where the operator turns each element on and off during the service.
+          <b>The panel</b> is a dock inside OBS. That’s where the operator turns each element on and off during the service.
         </>,
         <>
-          <b>The control</b> opens in the browser, with a live preview. That's where the look and content are prepared before the service.
+          <b>The control</b> opens in the browser, with a live preview. That’s where the look and content are prepared before the service.
         </>,
       ],
       note: "The panel and the control only send requests; the program is what updates the graphics. That's why changes show up instantly, without reloading the sources in OBS.",
@@ -361,7 +361,7 @@ const T: Record<Lang, Text> = {
       install:
         platform === "mac" ? (
           <>
-            <b>Double-click the downloaded file</b> (<code>{FILE.mac}</code>) and follow the installer. If macOS won't let it open, go to{" "}
+            <b>Double-click the downloaded file</b> (<code>{FILE.mac}</code>) and follow the installer. If macOS won’t let it open, go to{" "}
             <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>.
           </>
         ) : (
