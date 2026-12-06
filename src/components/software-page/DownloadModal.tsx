@@ -8,13 +8,13 @@ import "@/components/ui/button.css";
 import { COUNTRIES } from "@/config/countries";
 import {
   BR_STATES,
-  DOWNLOAD_NOTICE_TEXT,
   validateDownloadLead,
   type DownloadLeadErrors,
   type DownloadLeadInput,
   type DownloadLeadResult,
   type RegisterDownload,
 } from "@/lib/leads";
+import { DL, type Lang } from "./i18n";
 
 type Result = DownloadLeadResult;
 
@@ -49,9 +49,10 @@ type Props = {
   steps?: { install: ReactNode; extra?: ReactNode; panel: ReactNode };
   /** linha de requisitos do macOS no popup (padrão: a do PTZ Control Web; vazio = não mostra) */
   macRequirements?: string;
+  /** idioma do popup (páginas /en e /es) */
+  lang?: Lang;
 };
 
-const FILE = { windows: "PTZ-Control-Web-Setup.exe", mac: "PTZ-Control-Web-macOS.pkg" } as const;
 const OS_NAME = { windows: "Windows", mac: "macOS" } as const;
 
 /** ícones genéricos (sem logotipo de marca): monitor para Windows, notebook para macOS */
@@ -76,9 +77,11 @@ const leadKey = (source: string) => `coe-lead:${source}`;
  * Depois do cadastro, o mesmo popup libera o download e mostra os passos de instalação.
  * Quem já se cadastrou neste navegador vai direto para o download.
  */
-export default function DownloadModal({ source, productName, downloadUrl, panelUrl, tutorialUrl = "", action, label, location, variant = "primary", sideImage, platform = "windows", steps, registerDownload, macRequirements = "macOS 13.5 ou mais novo · Mac com Apple Silicon (M1, M2, M3, M4…) ou Intel" }: Props) {
+export default function DownloadModal({ source, productName, downloadUrl, panelUrl, tutorialUrl = "", action, label, location, variant = "primary", sideImage, platform = "windows", steps, registerDownload, macRequirements, lang = "pt" }: Props) {
+  const t = DL[lang];
+  const macReq = macRequirements ?? t.macReq;
   const os = OS_NAME[platform];
-  const buttonLabel = label ?? `Baixar para ${os}`;
+  const buttonLabel = label ?? t.download(os);
   const uid = useId();
   const dialog = useRef<HTMLDialogElement>(null);
   const [unlocked, setUnlocked] = useState(false);
@@ -86,7 +89,21 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
   const [copied, setCopied] = useState(false);
   const [errors, setErrors] = useState<DownloadLeadErrors>({});
   // Brasil e São Paulo já vêm escolhidos (primeiros das listas)
-  const [form, setForm] = useState({ name: "", email: "", church: "", country: "BR", state: "SP" });
+  // em inglês e espanhol, o país começa nos Estados Unidos ou na Espanha
+  const [form, setForm] = useState({ name: "", email: "", church: "", country: lang === "en" ? "US" : lang === "es" ? "ES" : "BR", state: lang === "pt" ? "SP" : "" });
+  // nomes dos países no idioma da página
+  const countries =
+    lang === "pt"
+      ? COUNTRIES
+      : (() => {
+          let dn: Intl.DisplayNames | null = null;
+          try {
+            dn = new Intl.DisplayNames([lang], { type: "region" });
+          } catch {
+            /* navegador antigo: nomes em português */
+          }
+          return COUNTRIES.map((c) => ({ ...c, name: dn?.of(c.iso) ?? c.name })).sort((a, b) => a.name.localeCompare(b.name, lang));
+        })();
 
   useEffect(() => {
     try {
@@ -138,7 +155,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
         setErrors(res.errors);
       }
     } catch {
-      setErrors({ form: "Não foi possível concluir agora. Tente de novo em instantes." });
+      setErrors({ form: t.fail });
     } finally {
       setSending(false);
     }
@@ -168,7 +185,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
   const err = (k: keyof DownloadLeadErrors) =>
     errors[k] ? (
       <p id={`${uid}-${k}-err`} className="gate__error">
-        {errors[k]}
+        {lang === "pt" || k === "form" ? errors[k] : t.errors[k as keyof typeof t.errors] ?? errors[k]}
       </p>
     ) : null;
   const describe = (k: keyof DownloadLeadErrors) => (errors[k] ? `${uid}-${k}-err` : undefined);
@@ -188,7 +205,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
             </div>
           )}
           <div className="dl-modal__content">
-          <button type="button" className="dl-modal__close" onClick={close} aria-label="Fechar">
+          <button type="button" className="dl-modal__close" onClick={close} aria-label={t.close}>
             <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
               <path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
             </svg>
@@ -196,27 +213,27 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
 
           {!unlocked ? (
             <form className="gate dl-form" onSubmit={onSubmit} noValidate>
-              <p className="dl-modal__kicker">Download gratuito</p>
+              <p className="dl-modal__kicker">{t.kicker}</p>
               <h2 id={`${uid}-title`} className="gate__title">
-                Cadastre-se para baixar o {productName} para {os}
+                {t.title(productName, os)}
               </h2>
-              <p className="gate__text">Leva 10 segundos. O download é liberado na hora.</p>
+              <p className="gate__text">{t.text}</p>
 
               <div className="gate__field">
-                <label htmlFor={`${uid}-name`}>Nome</label>
+                <label htmlFor={`${uid}-name`}>{t.name}</label>
                 <input id={`${uid}-name`} type="text" autoComplete="name" value={form.name} onChange={(e) => set("name", e.target.value)} aria-invalid={!!errors.name} aria-describedby={describe("name")} maxLength={100} required />
                 {err("name")}
               </div>
 
               <div className="gate__field">
-                <label htmlFor={`${uid}-email`}>E-mail</label>
+                <label htmlFor={`${uid}-email`}>{t.email}</label>
                 <input id={`${uid}-email`} type="email" autoComplete="email" inputMode="email" value={form.email} onChange={(e) => set("email", e.target.value)} aria-invalid={!!errors.email} aria-describedby={describe("email")} maxLength={254} required />
                 {err("email")}
               </div>
 
               <div className="gate__field">
                 <label htmlFor={`${uid}-church`}>
-                  Igreja <span className="dl-optional">(opcional)</span>
+                  {t.church} <span className="dl-optional">{t.optional}</span>
                 </label>
                 <input id={`${uid}-church`} type="text" autoComplete="organization" value={form.church} onChange={(e) => set("church", e.target.value)} aria-invalid={!!errors.church} aria-describedby={describe("church")} maxLength={120} />
                 {err("church")}
@@ -224,7 +241,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
 
               <div className="dl-row">
                 <div className="gate__field">
-                  <label htmlFor={`${uid}-country`}>País</label>
+                  <label htmlFor={`${uid}-country`}>{t.country}</label>
                   <select
                     id={`${uid}-country`}
                     autoComplete="country"
@@ -236,7 +253,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
                     aria-invalid={!!errors.country}
                     aria-describedby={describe("country")}
                   >
-                    {COUNTRIES.map((c) => (
+                    {countries.map((c) => (
                       <option key={c.iso} value={c.iso}>
                         {c.flag} {c.name}
                       </option>
@@ -246,7 +263,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
                 </div>
                 {form.country === "BR" && (
                   <div className="gate__field">
-                    <label htmlFor={`${uid}-state`}>UF</label>
+                    <label htmlFor={`${uid}-state`}>{t.state}</label>
                     <select id={`${uid}-state`} autoComplete="address-level1" value={form.state} onChange={(e) => set("state", e.target.value)} aria-invalid={!!errors.state} aria-describedby={describe("state")}>
                       {BR_STATES.map((s) => (
                         <option key={s.uf} value={s.uf}>
@@ -266,12 +283,12 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
               )}
 
               <button type="submit" className="btn btn--primary gate__submit dl-submit" disabled={sending}>
-                <span>{sending ? "Liberando..." : "Liberar download"}</span>
+                <span>{sending ? t.sending : t.submit}</span>
               </button>
               <p className="gate__fine">
-                {DOWNLOAD_NOTICE_TEXT} Veja a{" "}
+                {t.notice} {t.seeThe}{" "}
                 <Link href="/privacidade" target="_blank" rel="noopener" prefetch={false}>
-                  Política de privacidade
+                  {t.privacy}
                 </Link>
                 .
               </p>
@@ -284,15 +301,15 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
                 </svg>
               </span>
               <h2 id={`${uid}-title`} className="gate__title">
-                Download liberado para {os}!
+                {t.unlocked(os)}
               </h2>
               <a className="btn btn--primary dl-get" href={downloadUrl} onClick={onDownload} data-track="download_software" data-track-label={`${productName} (${os})`} data-track-location={location}>
                 <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                   <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
-                <span>Baixar para {os}</span>
+                <span>{t.download(os)}</span>
               </a>
-              {platform === "mac" && macRequirements && <p className="dl-req">{macRequirements}</p>}
+              {platform === "mac" && macReq && <p className="dl-req">{macReq}</p>}
 
               {steps ? (
                 <ol className="dl-steps">
@@ -303,7 +320,7 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
                     <span className="dl-url">
                       <code>{panelUrl}</code>
                       <button type="button" onClick={copyPanel} className="dl-copy">
-                        {copied ? "Copiado!" : "Copiar"}
+                        {copied ? t.copied : t.copy}
                       </button>
                     </span>
                   </li>
@@ -312,46 +329,28 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
               <ol className="dl-steps">
                 {platform === "mac" ? (
                   <>
-                    <li>
-                      <b>Dê dois cliques no arquivo baixado</b> (<code>{FILE.mac}</code>). Na primeira vez, o macOS avisa que não conseguiu verificar o arquivo: clique em <b>Concluído</b> (não em Mover para o Lixo).
-                    </li>
-                    <li>
-                      Abra <b>Ajustes do Sistema › Privacidade e Segurança</b>, role até o fim e clique em <b>Abrir Mesmo Assim</b> ao lado do nome do instalador. Confirme com a sua senha ou o Touch ID.
-                    </li>
-                    <li>
-                      <b>Siga as telas do instalador</b> (ele pede a senha de administrador do Mac). O app fica na pasta Aplicativos, abre o painel no navegador e passa a iniciar junto com o Mac.
-                    </li>
+                    <li>{t.ptzSteps.mac[0]}</li>
+                    <li>{t.ptzSteps.mac[1]}</li>
+                    <li>{t.ptzSteps.mac[2]}</li>
                   </>
                 ) : (
-                  <li>
-                    <b>Abra o arquivo baixado</b> (<code>{FILE.windows}</code>) e instale o programa. Se o Windows mostrar o SmartScreen, clique em <b>Mais informações</b> › <b>Executar assim mesmo</b>. A pasta de plugins do OBS sugerida serve para a maioria das instalações.
-                  </li>
+                  <li>{t.ptzSteps.windows}</li>
                 )}
                 <li>
-                  <b>No OBS Studio 33 ou mais novo</b>, abra <b>Painéis › Painéis personalizáveis com URL…</b>, dê o nome <code>PTZ Control Web</code> e cole este endereço:
+                  {t.ptzSteps.obs(<code>PTZ Control Web</code>)}
                   <span className="dl-url">
                     <code>{panelUrl}</code>
                     <button type="button" onClick={copyPanel} className="dl-copy">
-                      {copied ? "Copiado!" : "Copiar"}
+                      {copied ? t.copied : t.copy}
                     </button>
                   </span>
                 </li>
-                <li>
-                  {platform === "mac" ? (
-                    <>
-                      <b>Reinicie o OBS uma vez</b> para carregar as teclas de atalho do PTZ Control Web. Pronto: o painel aparece dentro do OBS.
-                    </>
-                  ) : (
-                    <>
-                      <b>Pronto:</b> o programa inicia com o Windows e o painel aparece dentro do OBS.
-                    </>
-                  )}
-                </li>
+                <li>{platform === "mac" ? t.ptzSteps.doneMac : t.ptzSteps.doneWin}</li>
               </ol>
               )}
               {platform === "mac" && (
                 <p className="dl-note">
-                  <b>Por que aparece o aviso?</b> O macOS mostra esse aviso para instaladores sem a assinatura paga da Apple (Developer ID). Não significa que o arquivo tenha problema: ele é publicado pelo Culto em Off no GitHub, e o aviso aparece só na primeira instalação.
+                  <b>{t.macWhyTitle}</b> {t.macWhy}
                 </p>
               )}
 
@@ -360,11 +359,11 @@ export default function DownloadModal({ source, productName, downloadUrl, panelU
                   <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
                     <path d="M7 5.5v9l7-4.5z" fill="currentColor" />
                   </svg>
-                  <span>Assistir ao vídeo tutorial</span>
+                  <span>{t.tutorial}</span>
                 </a>
               ) : (
                 <span className="btn btn--ghost dl-tutorial is-soon" aria-disabled="true">
-                  Vídeo tutorial em breve
+                  {t.tutorialSoon}
                 </span>
               )}
             </div>

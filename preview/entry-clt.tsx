@@ -26,7 +26,7 @@ createRoot(document.getElementById("root")!).render(
   <>
     <Navbar />
     <main id="conteudo" tabIndex={-1}>
-      <ChurchLowerThirdsView downloadUrl={SOFTWARE.find((s) => s.id === "church-lower-thirds")!.downloadUrl} downloadUrlMac={SOFTWARE.find((s) => s.id === "church-lower-thirds")!.downloadUrlMac ?? ""} action={mockAction} registerDownload={mockRegister} />
+      <ChurchLowerThirdsView downloadUrl={SOFTWARE.find((s) => s.id === "church-lower-thirds")!.downloadUrl} downloadUrlMac={SOFTWARE.find((s) => s.id === "church-lower-thirds")!.downloadUrlMac ?? ""} action={mockAction} registerDownload={mockRegister}  lang={(new URLSearchParams(location.search).get("lang") as "pt" | "en" | "es") ?? "pt"} />
     </main>
     <Footer settings={DEFAULT_SETTINGS} />
     <ViewportFx />

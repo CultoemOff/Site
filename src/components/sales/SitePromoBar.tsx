@@ -22,6 +22,8 @@ type Props = {
 export default function SitePromoBar({ label, off, endsAt, courseId, title, product, href }: Props) {
   const path = usePathname() ?? "/";
   if (/^\/formacoes\/[^/]+/.test(path)) return null;
+  // páginas em inglês e espanhol: a faixa oferece cursos em português
+  if (/^\/(en|es)\//.test(path)) return null;
   return (
     <PromoBar
       label={label}

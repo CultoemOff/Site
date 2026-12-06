@@ -22,6 +22,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     { url: `${SITE_URL}/softwares/ptz-control-web`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${SITE_URL}/softwares/church-lower-thirds`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    // páginas dos softwares em inglês e espanhol (06/12/2026)
+    ...["ptz-control-web", "church-lower-thirds"].flatMap((slug) =>
+      ["en", "es"].map((l) => ({ url: `${SITE_URL}/${l}/softwares/${slug}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ),
     { url: `${SITE_URL}/equipamentos`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/ofertas`, lastModified: now, changeFrequency: "daily", priority: 0.7 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "daily", priority: 0.8 },

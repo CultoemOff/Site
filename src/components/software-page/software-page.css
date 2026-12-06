@@ -1051,3 +1051,34 @@
 .ptzp-table--map th {
   width: 46%;
 }
+
+/* bandeiras de idioma no topo das páginas dos softwares */
+.lang-switch {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.lang-switch a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  opacity: 0.6;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+.lang-switch a:hover,
+.lang-switch a:focus-visible {
+  opacity: 1;
+}
+.lang-switch a[aria-current="page"] {
+  opacity: 1;
+  border-color: #5bd0ff;
+}
+.lang-switch svg {
+  width: 30px;
+  height: 20px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
