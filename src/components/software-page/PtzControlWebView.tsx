@@ -1,10 +1,10 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SOFTWARE } from "@/config/software";
 import type { DownloadLeadInput, DownloadLeadResult, RegisterDownload } from "@/lib/leads";
 import DownloadModal from "./DownloadModal";
 import LangSwitch from "./LangSwitch";
+import LoopVideo from "./LoopVideo";
 import type { Lang } from "./i18n";
 import "@/components/sections/software/software.css";
 import "./software-page.css";
@@ -36,6 +36,14 @@ const FEATURE_ICONS = [
   "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
 ];
 
+/**
+ * Telas animadas do programa (versão 1.8.2, enviadas pelo Jonas em 09/12/2026): MP4 em loop, sem som,
+ * com a capa (primeiro quadro) em WebP; só tocam na tela e ficam paradas com "reduzir movimento".
+ */
+function Anim({ name, w, h, label }: { name: string; w: number; h: number; label: string }) {
+  return <LoopVideo src={`${IMG}/${name}.mp4`} poster={`${IMG}/${name}.webp`} width={w} height={h} label={label} />;
+}
+
 type Text = {
   badge: string;
   tagline: string;
@@ -43,7 +51,7 @@ type Text = {
   seeNew: string;
   fine: string;
   heroAlt: string;
-  tracking: { kicker: string; title: string; lead: string; points: string[]; note: string; alt: string; caption: string; img: string };
+  tracking: { kicker: string; title: string; lead: string; points: string[]; note: string; alt: string; img: string };
   gamepad: { kicker: string; title: string; lead: string; caption: string; map: [string, string][]; alt: string };
   phone: { kicker: string; title: string; lead: string; points: ReactNode[]; qrAlt: string; note: string; phoneAlt: string };
   features: { kicker: string; title: string; items: [string, string][] };
@@ -84,8 +92,7 @@ const T: Record<Lang, Text> = {
       ],
       note: "Recurso em beta. Precisa do OBS aberto com o servidor WebSocket ligado.",
       alt: "Quadro de rastreio do PTZ Control Web seguindo uma pessoa no palco, com a moldura verde e as opções de posição e ritmo",
-      caption: "A imagem da câmera nesta tela é uma ilustração.",
-      img: "tracking-panel-pt.webp",
+      img: "tracking-panel-pt",
     },
     gamepad: {
       kicker: "Controle de videogame",
@@ -236,8 +243,7 @@ const T: Record<Lang, Text> = {
       ],
       note: "Beta feature. Requires OBS open with the WebSocket server turned on.",
       alt: "PTZ Control Web tracking view following a person on stage, with the green frame and the position and pace options",
-      caption: "The camera image on this screen is an illustration.",
-      img: "tracking-panel-en.webp",
+      img: "tracking-panel-en",
     },
     gamepad: {
       kicker: "Game controller",
@@ -388,8 +394,7 @@ const T: Record<Lang, Text> = {
       ],
       note: "Función en beta. Requiere OBS abierto con el servidor WebSocket activado.",
       alt: "Cuadro de seguimiento de PTZ Control Web siguiendo a una persona en el escenario, con el marco verde y las opciones de posición y ritmo",
-      caption: "La imagen de la cámara en esta pantalla es una ilustración.",
-      img: "tracking-panel-es.webp",
+      img: "tracking-panel-es",
     },
     gamepad: {
       kicker: "Control de videojuegos",
@@ -582,7 +587,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
             <p className="ptzp-hero__fine">{t.fine}</p>
           </div>
           <figure className="ptzp-shot ptzp-shot--wide">
-            <Image src={`${IMG}/horizontal-pt.webp`} alt={t.heroAlt} width={1600} height={543} priority sizes="(max-width: 1240px) 100vw, 1200px" />
+            <Anim name="horizontal-pt" w={1600} h={544} label={t.heroAlt} />
           </figure>
         </div>
       </header>
@@ -604,8 +609,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
             <p className="ptzp-note">{t.tracking.note}</p>
           </div>
           <figure className="ptzp-shot ptzp-shot--tall">
-            <Image src={`${IMG}/${t.tracking.img}`} alt={t.tracking.alt} width={1248} height={1338} sizes="(max-width: 900px) 80vw, 420px" />
-            <figcaption className="ptzp-caption">{t.tracking.caption}</figcaption>
+            <Anim name={t.tracking.img} w={832} h={892} label={t.tracking.alt} />
           </figure>
         </div>
       </section>
@@ -632,7 +636,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
             </table>
           </div>
           <figure className="ptzp-shot ptzp-shot--photo">
-            <Image src={`${IMG}/gamepad-obsbot.webp`} alt={t.gamepad.alt} width={810} height={1080} sizes="(max-width: 900px) 80vw, 420px" />
+            <Anim name="gamepad-obsbot" w={810} h={1080} label={t.gamepad.alt} />
           </figure>
         </div>
       </section>
@@ -652,12 +656,12 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
               ))}
             </ul>
             <figure className="ptzp-shot ptzp-shot--qr">
-              <Image src={`${IMG}/celular-qr-pt.webp`} alt={t.phone.qrAlt} width={1444} height={560} sizes="(max-width: 900px) 92vw, 560px" />
+              <Anim name="celular-qr-pt" w={1444} h={1116} label={t.phone.qrAlt} />
             </figure>
             <p className="ptzp-note">{t.phone.note}</p>
           </div>
           <figure className="ptzp-shot ptzp-shot--phone">
-            <Image src={`${IMG}/celular-pt.webp`} alt={t.phone.phoneAlt} width={725} height={1568} sizes="(max-width: 900px) 60vw, 300px" />
+            <Anim name="celular-pt" w={724} h={1588} label={t.phone.phoneAlt} />
           </figure>
         </div>
       </section>
@@ -702,7 +706,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
             </ul>
           </div>
           <figure className="ptzp-shot ptzp-shot--tall">
-            <Image src={`${IMG}/vertical-pt.webp`} alt={t.obs.alt} width={700} height={1172} sizes="(max-width: 900px) 80vw, 420px" />
+            <Anim name="vertical-pt" w={700} h={1172} label={t.obs.alt} />
           </figure>
         </div>
       </section>
@@ -717,7 +721,7 @@ export default function PtzControlWebView({ downloadUrl, downloadUrlMac, action,
             <p className="swp-lead">{t.cameras.lead}</p>
           </div>
           <figure className="ptzp-shot">
-            <Image src={`${IMG}/cameras-pt.webp`} alt={t.cameras.alt} width={1200} height={1275} sizes="(max-width: 900px) 92vw, 520px" />
+            <Anim name="cameras-pt" w={1200} h={1274} label={t.cameras.alt} />
           </figure>
         </div>
       </section>
