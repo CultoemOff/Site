@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { LOGO_H_SIZE, LOGO_H_SRC, NAV_LINKS, SITE_NAME } from "@/config/site";
+import { XmasHat } from "@/components/ui/Xmas";
+import { LOGO_H_SIZE, LOGO_H_SRC, NAV_LINKS, SITE_NAME, XMAS } from "@/config/site";
 import "./navbar.css";
 
 /**
@@ -35,6 +36,7 @@ export default function Navbar({ base }: { base?: string } = {}) {
       <div className="nav__inner">
         <Link href={to("/")} className="nav__brand" aria-label={`${SITE_NAME} — início`}>
           <Image className="nav__logo-h" src={LOGO_H_SRC} alt="" width={LOGO_H_SIZE.width} height={LOGO_H_SIZE.height} priority />
+          {XMAS && <XmasHat />}
         </Link>
 
         <nav aria-label="Principal" className="nav__links">

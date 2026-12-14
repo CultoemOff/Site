@@ -328,7 +328,7 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     // a contagem mostra o tempo até a meia-noite de cada dia (ver COUNTDOWN_DAILY em config/site.ts);
     // depois do prazo o site volta sozinho ao preço cheio (priceFrom)
     // fim da Black November (01/12/2026): preço promocional sem prazo e sem contagem
-    promo: { label: "Preço promocional" },
+    promo: { label: "Oferta de Natal" },
     // faixa de números e seção "Você se reconhece?": removidas a pedido do Jonas (29/10/2026)
     showProof: false,
     // promessa + temas (prévia aprovada pelo Jonas antes de publicar)
@@ -946,7 +946,7 @@ export const SALES_PAGES: Record<string, SalesPage> = {
     // promoção prorrogada até domingo 06/12/2026 à meia-noite (pedido do Jonas em 30/11/2026); sem o "até 30/11" no selo;
     // a contagem mostra o tempo até a meia-noite de cada dia; depois do prazo volta ao preço cheio
     // fim da Black November (01/12/2026): preço promocional sem prazo e sem contagem
-    promo: { label: "Preço promocional" },
+    promo: { label: "Oferta de Natal" },
     cashLabel: "no Pix",
     ctaWithPrice: true,
     seals: true,

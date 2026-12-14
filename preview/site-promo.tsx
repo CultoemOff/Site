@@ -15,12 +15,14 @@ export default function SitePromo() {
   if (!c || !p?.promo) return null;
   return (
     <SitePromoBar
-      label={p.promo.label}
+      label="Combo cursos:"
+      offSuffix="NATAL"
       off={off}
       endsAt={p.promo.endsAt}
       courseId={COMBO_PAGE.slug}
       title="Combo Culto ao Vivo + Redes para Igrejas"
-      product="Combo Culto ao Vivo + Redes"
+      product="OBS Studio + Redes para Igrejas -"
+      productShort="Combo OBS + Redes"
       href={`/${"combo.html"}`}
     />
   );

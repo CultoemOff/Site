@@ -11,7 +11,8 @@ export const COMBO_PAGE = {
   checkoutUrl: "https://pay.hotmart.com/S108668812U?off=cnexazvb",
   /** preço do combo (oferta própria), pedido do Jonas em 25/11/2026; 0 = Culto ao Vivo + valor do Redes no carrinho */
   // R$ 98 desde 01/12/2026 (Black November: R$ 82); promocional, sem prazo e sem contagem
-  price: 98,
+  // Oferta de Natal: R$ 85 desde 14/12/2026 (antes R$ 98)
+  price: 85,
   /** vídeo do topo (reel do combo, enviado pelo Jonas em 25/11/2026; provisório até ele mandar outro) */
   video: {
     src: "/videos/combo-culto-ao-vivo-e-redes.mp4",

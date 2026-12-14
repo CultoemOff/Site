@@ -4,7 +4,8 @@ import UtmifyPixel from "@/components/analytics/UtmifyPixel";
 import { formatInstallments, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
-import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC } from "@/config/site";
+import { XmasHat, XmasManger } from "@/components/ui/Xmas";
+import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC, XMAS } from "@/config/site";
 import { resolvePageV2Price } from "@/lib/pricing";
 import Countdown from "../Countdown";
 import ExitPopup from "../ExitPopup";
@@ -119,7 +120,10 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
 
       {/* ---------- cabeçalho ---------- */}
       <header className="cav-head">
-        <Image className="cav-head__logo" src={LOGO_H_SRC} alt="Culto em Off" width={LOGO_H_SIZE.width} height={LOGO_H_SIZE.height} priority />
+        <span className="cav-head__brand">
+          <Image className="cav-head__logo" src={LOGO_H_SRC} alt="Culto em Off" width={LOGO_H_SIZE.width} height={LOGO_H_SIZE.height} priority />
+          {XMAS && <XmasHat />}
+        </span>
         {ratingTxt && (
           <span className="cav-pill">
             <Star />
@@ -363,7 +367,10 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
         <div className="cav-offer">
           {promoOn && (
             <div className="cav-offer__promo">
-              <span>{promoLabel.replace(/^Preço\s+/i, "")}</span>
+              <span>
+                {XMAS && <XmasManger />}
+                {promoLabel.replace(/^Preço\s+/i, "")}
+              </span>
               {timer}
             </div>
           )}

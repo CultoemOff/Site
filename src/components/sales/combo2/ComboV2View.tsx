@@ -5,7 +5,8 @@ import { COMBO_PAGE } from "@/config/comboPage";
 import { COURSE_SUBTITLE, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
-import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC } from "@/config/site";
+import { XmasHat, XmasManger } from "@/components/ui/Xmas";
+import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC, XMAS } from "@/config/site";
 import { resolvePageV2Price } from "@/lib/pricing";
 import ExitPopup from "../ExitPopup";
 import SalesVideo from "../SalesVideo";
@@ -259,7 +260,10 @@ export default function ComboV2View({ main, bump }: { main: Item; bump: Item }) 
       {/* ---------- topo escuro ---------- */}
       <div className="cb2-top">
         <header className="cav-head">
+          <span className="cav-head__brand">
           <Image className="cav-head__logo" src={LOGO_H_SRC} alt="Culto em Off" width={LOGO_H_SIZE.width} height={LOGO_H_SIZE.height} priority />
+          {XMAS && <XmasHat />}
+        </span>
           {ratingTxt && (
             <span className="cav-pill">
               <Star />
@@ -523,6 +527,12 @@ export default function ComboV2View({ main, bump }: { main: Item; bump: Item }) 
       {/* ---------- oferta ---------- */}
       <section id="oferta" className="cb2-dark cb2-offer" aria-labelledby="cb2-oferta" data-track-view="oferta">
         <div className="cb2-narrow cb2-narrow--flush">
+          {XMAS && (
+            <span className="cb2-xmas">
+              <XmasManger />
+              Oferta de Natal
+            </span>
+          )}
           <h2 id="cb2-oferta">Escolha a sua oferta</h2>
           <ComboPlans plans={plans} />
           <p className="cb2-support cb2-support--dark">à vista ou parcelado no cartão · compra segura pela Hotmart</p>

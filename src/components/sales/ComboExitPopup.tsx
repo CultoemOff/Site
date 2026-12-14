@@ -25,7 +25,7 @@ export default function ComboExitPopup({ courses, location }: { courses: Course[
       productName={`Combo ${short(main)} + ${short(bump)}`}
       itemId={COMBO_PAGE.slug}
       location={location}
-      badge="Preço promocional"
+      badge="Oferta de Natal"
       title={`Antes de sair: ${off}% de desconto nos dois cursos`}
       text={`${short(main)} (a live do culto no OBS) + ${short(bump)} (a rede que segura a live), numa compra só, com 2 certificados e acesso vitalício.`}
       priceFrom={formatPrice(full)}

@@ -96,7 +96,7 @@ export const viewport: Viewport = {
 
 export default async function FrontendLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const [settings, courses] = await Promise.all([getSiteSettings(), getCourses()]);
-  // faixa amarela: desde 01/12/2026 leva à página nova do combo (R$ 98, "Preço promocional", sem prazo nem contagem)
+  // faixa amarela: leva à página do combo (Oferta de Natal desde 14/12/2026: R$ 85, sem prazo nem contagem)
   const combo = COMBO; // cópia local: dentro das buscas o TypeScript perde a checagem de "não é null"
   const comboMain = combo ? courses.find((c) => c.id === combo.main) : undefined;
   const comboBump = combo ? courses.find((c) => c.id === combo.bump) : undefined;
@@ -123,11 +123,14 @@ export default async function FrontendLayout({ children }: Readonly<{ children: 
         </a>
         {comboOff > 0 && (
           <SitePromoBar
-            label="Preço promocional"
+            // texto pedido pelo Jonas em 14/12/2026: "COMBO CURSOS: OBS Studio + Redes para Igrejas - 67% OFF NATAL"
+            label="Combo cursos:"
             off={comboOff}
+            offSuffix="NATAL"
             courseId={COMBO_PAGE.slug}
             title="Combo OBS Studio + Redes para Igrejas"
-            product="Combo OBS Studio + Redes"
+            product="OBS Studio + Redes para Igrejas -"
+            productShort="Combo OBS + Redes"
             href={promoHref}
           />
         )}

@@ -1,10 +1,16 @@
 import Link from "next/link";
+import { XmasManger } from "@/components/ui/Xmas";
+import { XMAS } from "@/config/site";
 import Countdown from "./Countdown";
 import "./promo-bar.css";
 
 type Props = {
   label: string;
   off: number;
+  /** versão curta do texto do produto, para o celular */
+  productShort?: string;
+  /** texto depois do desconto, ex.: "NATAL" → "67% OFF NATAL" */
+  offSuffix?: string;
   /** prazo da promoção (opcional): com data, mostra a contagem regressiva */
   endsAt?: string;
   /** texto curto antes do desconto, ex.: nome da formação (opcional) */
@@ -19,7 +25,7 @@ type Props = {
 };
 
 /** Faixa amarela da promoção: fixa no topo, acima do menu, com o desconto, o prazo (se houver) e o botão. */
-export default function PromoBar({ label, off, endsAt, product, href, cta, ctaShort, external, track: tr }: Props) {
+export default function PromoBar({ label, off, offSuffix, endsAt, product, productShort, href, cta, ctaShort, external, track: tr }: Props) {
   const inner = (
     <>
       <span className="promo-bar__cta-full">{cta}</span>
@@ -37,9 +43,24 @@ export default function PromoBar({ label, off, endsAt, product, href, cta, ctaSh
   };
   return (
     <div className="promo-bar" role="note">
+      {/* manjedoura fora do selo: aparece também no celular, onde o selo some */}
+      {XMAS && <XmasManger className="promo-bar__xmas" />}
       <span className="promo-bar__label">{label}</span>
-      {product && <span className="promo-bar__product">{product}</span>}
-      <strong className="promo-bar__off">{off}% OFF</strong>
+      {product && (
+        <span className="promo-bar__product">
+          {productShort ? (
+            <>
+              <span className="promo-bar__cta-full">{product}</span>
+              <span className="promo-bar__cta-short">{productShort}</span>
+            </>
+          ) : (
+            product
+          )}
+        </span>
+      )}
+      <strong className="promo-bar__off">
+        {off}% OFF{offSuffix ? ` ${offSuffix}` : ""}
+      </strong>
       {endsAt && (
         <span className="promo-bar__timer">
           <span className="promo-bar__ends">termina em </span>

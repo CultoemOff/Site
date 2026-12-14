@@ -158,6 +158,9 @@ export const NAV_LINKS: { label: string; href: string }[] = [
  * Formação da faixa amarela em todas as páginas do site (menos nas páginas de venda, que têm a própria faixa).
  * A faixa só aparece enquanto essa formação estiver com desconto (preço "de/por").
  */
+/** enfeites de Natal no site (gorro no logo e manjedoura com a estrela de Belém nos selos da oferta); desligar depois do Natal */
+export const XMAS = true;
+
 export const SITE_PROMO_COURSE_ID = "culto-ao-vivo-com-excelencia";
 
 /** Formações que aparecem na home, nesta ordem (lado a lado). */

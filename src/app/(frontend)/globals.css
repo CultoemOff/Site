@@ -100,3 +100,46 @@ body {
     scroll-behavior: auto;
   }
 }
+
+/* Natal (XMAS em config/site.ts): gorro no logo e manjedoura com a estrela de Belém nos selos da oferta */
+.nav__brand,
+.cav-head__brand {
+  position: relative;
+  display: inline-flex;
+}
+/* gorro de Papai Noel no canto do logo */
+.xmas-hat {
+  position: absolute;
+  top: -11px;
+  left: -9px;
+  width: 30px;
+  height: auto;
+  transform: rotate(-24deg);
+  pointer-events: none;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+.xmas-manger {
+  display: inline-block;
+  width: 1.35em;
+  height: 1.35em;
+  margin: -0.3em 0.35em -0.3em 0;
+  vertical-align: middle;
+}
+.cb2-xmas {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #ffd43b;
+  color: #1a1400;
+  font: 500 11px/1 var(--font-mono), monospace;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.promo-bar .promo-bar__xmas {
+  width: 28px;
+  height: 28px;
+  margin: 0 -4px 0 0;
+  flex: none;
+}
