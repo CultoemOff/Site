@@ -4,7 +4,7 @@ import UtmifyPixel from "@/components/analytics/UtmifyPixel";
 import { formatInstallments, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
-import { XmasHat, XmasManger } from "@/components/ui/Xmas";
+import { XmasHat, XmasManger, XmasSeal } from "@/components/ui/Xmas";
 import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC, XMAS } from "@/config/site";
 import { resolvePageV2Price } from "@/lib/pricing";
 import Countdown from "../Countdown";
@@ -160,6 +160,7 @@ export default function RedesView({ course, page }: { course: Course; page: Sale
               style={page.videoSize ? ({ "--video-ar": `${page.videoSize.width} / ${page.videoSize.height}` } as React.CSSProperties) : undefined}
             >
               <SalesVideo src={page.videoUrl} poster={page.videoPoster} vertical title={`Apresentação da formação ${course.title}`} autoplayMobile={page.videoAutoplay} />
+              {XMAS && promoOn && off > 0 && <XmasSeal off={`${off}% OFF`} />}
               <span className="cav-live cav-live--ok" aria-hidden="true">
                 <i />
                 LINK OK
@@ -506,6 +507,7 @@ export default function RedesView({ course, page }: { course: Course; page: Sale
 
       {/* ---------- barra fixa de compra ---------- */}
       <div className="cav-sticky">
+        {XMAS && <XmasSeal className="xmas-seal--mini" />}
         <p>
           {promoOn && fromShort && <s>de {fromShort}</s>}
           <strong>{priceShort}</strong>

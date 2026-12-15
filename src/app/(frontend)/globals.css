@@ -143,3 +143,67 @@ body {
   margin: 0 -4px 0 0;
   flex: none;
 }
+
+/* selo "Oferta de Natal" no canto do vídeo das páginas de curso, com o gorro por cima */
+.xmas-seal {
+  position: absolute;
+  top: -34px;
+  right: -36px;
+  z-index: 3;
+  width: 112px;
+  transform: rotate(12deg);
+  pointer-events: none;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.55));
+}
+.xmas-seal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.xmas-seal__t1 {
+  fill: #fff;
+  font: 800 19px/1 var(--font-display), sans-serif;
+  letter-spacing: 0.02em;
+}
+.xmas-seal__t2 {
+  fill: #ffd43b;
+  font: 800 17px/1 var(--font-display), sans-serif;
+  letter-spacing: 0.02em;
+}
+.xmas-seal__t3 {
+  fill: #fff;
+  font: 500 9px/1 var(--font-mono), monospace;
+  letter-spacing: 0.08em;
+}
+.xmas-seal .xmas-seal__hat {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: 52px;
+  margin-left: -30px;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
+}
+@media (max-width: 420px) {
+  .xmas-seal {
+    width: 96px;
+    right: -30px;
+  }
+}
+
+/* versão pequena do selo na barra fixa de compra */
+.xmas-seal.xmas-seal--mini {
+  position: relative;
+  top: auto;
+  right: auto;
+  flex: 0 0 auto;
+  width: 54px;
+  margin-top: 6px;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+.xmas-seal--mini .xmas-seal__hat {
+  top: -13px;
+  width: 30px;
+  margin-left: -17px;
+}

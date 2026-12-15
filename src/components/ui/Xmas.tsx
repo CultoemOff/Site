@@ -33,3 +33,42 @@ export function XmasManger({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** pontos da borda recortada do selo (círculo "dentado", como o selo da Black Friday) */
+const SEAL_PATH = (() => {
+  const n = 22;
+  const pts: string[] = [];
+  for (let i = 0; i < n * 2; i++) {
+    const a = (Math.PI * i) / n - Math.PI / 2;
+    const r = i % 2 === 0 ? 58 : 52;
+    pts.push(`${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `M${pts.join("L")}Z`;
+})();
+
+/**
+ * Selo "Oferta de Natal" das páginas de curso (no lugar do selo da Black Friday), com o gorro por cima.
+ * `off` aparece embaixo (ex.: "43% OFF"); decorativo: o preço e o desconto também estão no texto da página.
+ */
+export function XmasSeal({ off, className = "" }: { off?: string; className?: string }) {
+  return (
+    <span className={`xmas-seal ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 120 120" focusable="false">
+        <path d={SEAL_PATH} fill="#0b0d12" stroke="#ffd43b" strokeWidth="2.5" strokeLinejoin="round" />
+        <circle cx="60" cy="60" r="44" fill="none" stroke="#ffd43b" strokeWidth="1" strokeDasharray="2 3" opacity=".7" />
+        <text x="60" y="52" textAnchor="middle" className="xmas-seal__t1">
+          OFERTA
+        </text>
+        <text x="60" y="72" textAnchor="middle" className="xmas-seal__t2">
+          DE NATAL
+        </text>
+        {off && (
+          <text x="60" y="88" textAnchor="middle" className="xmas-seal__t3">
+            {off}
+          </text>
+        )}
+      </svg>
+      <XmasHat className="xmas-seal__hat" />
+    </span>
+  );
+}

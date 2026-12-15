@@ -5,7 +5,7 @@ import { COMBO_PAGE } from "@/config/comboPage";
 import { COURSE_SUBTITLE, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
-import { XmasHat, XmasManger } from "@/components/ui/Xmas";
+import { XmasHat, XmasManger, XmasSeal } from "@/components/ui/Xmas";
 import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC, XMAS } from "@/config/site";
 import { resolvePageV2Price } from "@/lib/pricing";
 import ExitPopup from "../ExitPopup";
@@ -285,6 +285,7 @@ export default function ComboV2View({ main, bump }: { main: Item; bump: Item }) 
             {COMBO_PAGE.video && (
               <div className="cav-video" style={{ "--video-ar": `${COMBO_PAGE.video.width} / ${COMBO_PAGE.video.height}` } as React.CSSProperties}>
                 <SalesVideo src={COMBO_PAGE.video.src} poster={COMBO_PAGE.video.poster} vertical title={`Apresentação do ${comboName}`} />
+                {XMAS && full > pc && <XmasSeal off={`${Math.round((1 - pc / full) * 100)}% OFF`} />}
               </div>
             )}
             <div className="cav-hero__buy">
@@ -582,6 +583,7 @@ export default function ComboV2View({ main, bump }: { main: Item; bump: Item }) 
 
       {/* ---------- barra fixa ---------- */}
       <div className="cav-sticky">
+        {XMAS && <XmasSeal className="xmas-seal--mini" />}
         <p>
           {full > pc && <s>de {money(full)}</s>}
           <strong>{money(pc)}</strong>

@@ -4,7 +4,7 @@ import UtmifyPixel from "@/components/analytics/UtmifyPixel";
 import { formatInstallments, formatPrice, type Course } from "@/config/courses";
 import { getInstructor } from "@/config/instructors";
 import { lessonCount, moduleLessons, type SalesPage } from "@/config/salesPages";
-import { XmasHat, XmasManger } from "@/components/ui/Xmas";
+import { XmasHat, XmasManger, XmasSeal } from "@/components/ui/Xmas";
 import { GUARANTEE_DAYS, LOGO_H_SIZE, LOGO_H_SRC, XMAS } from "@/config/site";
 import { resolvePageV2Price } from "@/lib/pricing";
 import Countdown from "../Countdown";
@@ -146,6 +146,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
           {page.videoUrl && (
             <div className="cav-video">
               <SalesVideo src={page.videoUrl} poster={page.videoPoster} vertical title={`Apresentação da formação ${course.title}`} autoplayMobile={page.videoAutoplay} />
+              {XMAS && promoOn && off > 0 && <XmasSeal off={`${off}% OFF`} />}
               <span className="cav-live" aria-hidden="true">
                 <i />
                 AO VIVO
@@ -446,6 +447,7 @@ export default function CultoAoVivoView({ course, page }: { course: Course; page
 
       {/* ---------- barra fixa de compra ---------- */}
       <div className="cav-sticky">
+        {XMAS && <XmasSeal className="xmas-seal--mini" />}
         <p>
           {promoOn && fromShort && <s>de {fromShort}</s>}
           <strong>{priceShort}</strong>
