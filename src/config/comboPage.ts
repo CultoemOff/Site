@@ -15,8 +15,8 @@ export const COMBO_PAGE = {
   price: 85,
   /** vídeo do topo (reel do combo, enviado pelo Jonas em 25/11/2026; provisório até ele mandar outro) */
   video: {
-    src: "/videos/combo-culto-ao-vivo-e-redes.mp4",
-    poster: "/images/formacoes/combo-video-capa.jpg",
+    src: "/videos/combo-natal.mp4",
+    poster: "/images/formacoes/combo-natal-capa.jpg",
     width: 720,
     height: 1280,
   } as { src: string; poster: string; width: number; height: number } | null,
